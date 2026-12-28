@@ -1,0 +1,13 @@
+etapa,segundos,memoria_maxima_mb,cpu_segundos,lidos_mb,gravados_mb
+parquet natureza_juridica,0.06,21.47,0.05,0.00,0.00
+parquet qualificacao_socio,0.06,21.29,0.05,0.00,0.00
+parquet pais,0.06,21.40,0.06,0.00,0.00
+parquet municipio,0.07,21.81,0.06,0.09,0.07
+parquet atividade_economica,0.06,21.78,0.06,0.08,0.03
+parquet motivo_situacao_cadastral,0.06,21.38,0.06,0.00,0.00
+parquet estabelecimento_empresarial,9.51,624.49,34.27,882.01,341.94
+parquet estabelecimento_cnae_secundaria,0.81,301.43,4.36,125.49,22.67
+parquet socio,0.46,190.37,1.95,61.69,22.97
+parquet faz_parte,0.23,99.48,0.72,19.79,9.09
+02_criar_views.sql,0.10,19.88,0.05,0.41,0.26
+total,11.46,624.49,41.69,1089.59,397.05

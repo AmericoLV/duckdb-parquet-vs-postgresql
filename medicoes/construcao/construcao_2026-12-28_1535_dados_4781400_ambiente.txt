@@ -1,0 +1,11 @@
+Construção da base na sessão de medição: 28/12/2026 15:35
+Computador: Windows-11-10.0.26300-SP0, 8 processadores lógicos
+Turbo do processador (modo de aumento de desempenho): na tomada 0 (Desabilitado), na bateria 0 (Desabilitado)
+Memória livre no início: 3342 MB
+
+PostgreSQL: 17.11 (banco tcc_cnpj, ordenação C), configuração do 00_configurar_servidor.sql:
+  shared_buffers=2GB  work_mem=256MB  hash_mem_multiplier=2  maintenance_work_mem=2047MB  effective_cache_size=4GB  max_parallel_workers_per_gather=7  max_parallel_maintenance_workers=7  max_parallel_workers=8  max_worker_processes=8  parallel_leader_participation=on  random_page_cost=4  jit=on
+DuckDB: v1.5.6 (Variegata) 069cc9f9b5, com os SET do 01_gerar_parquet.sql
+
+A frio: antes da construção, parar o serviço postgresql-x64-17, RAMMap -Ew -Es -Em -Et, espera de 5 s e, no PostgreSQL, iniciar o serviço e esperar mais 5 s; no DuckDB, o serviço fica parado.
+A quente: 21 construções seguidas de cada banco; a execução 0 é o aquecimento e fica fora das estatísticas. Primeiro o DuckDB, com o serviço do PostgreSQL ligado e sem consultas, depois o PostgreSQL.

@@ -1,0 +1,20 @@
+Conferência PostgreSQL x DuckDB/Parquet: 28/12/2026 16:19
+PostgreSQL 17.11 (banco tcc_cnpj)   DuckDB v1.5.6 (tcc_cnpj.duckdb)
+Memória livre do computador no início: 5744 MB
+
+Em cada tabela, a mesma consulta resumiu cada coluna nos dois bancos: valores não nulos,
+somas (números), menor e maior data e soma dos dias (datas), verdadeiros (booleanos) e
+total de caracteres (textos).
+
+  natureza_juridica                            91 linhas    4 resumos  iguais
+  qualificacao_socio                           69 linhas    4 resumos  iguais
+  pais                                        258 linhas    4 resumos  iguais
+  municipio                                 5.572 linhas    4 resumos  iguais
+  atividade_economica                       1.359 linhas    4 resumos  iguais
+  motivo_situacao_cadastral                    64 linhas    4 resumos  iguais
+  estabelecimento_empresarial           3.712.955 linhas   96 resumos  iguais
+  estabelecimento_cnae_secundaria       5.981.358 linhas    6 resumos  iguais
+  socio                                   788.875 linhas   24 resumos  iguais
+  faz_parte                               995.013 linhas    6 resumos  iguais
+
+Resultado: 156 resumos de coluna comparados; os dois bancos têm os mesmos dados.

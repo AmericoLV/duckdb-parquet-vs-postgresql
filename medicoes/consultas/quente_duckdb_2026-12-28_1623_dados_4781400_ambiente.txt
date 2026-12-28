@@ -1,0 +1,10 @@
+Consultas a quente no duckdb: 28/12/2026 16:23 a 16:25
+Computador: Windows-11-10.0.26300-SP0, 8 processadores lógicos
+Turbo do processador (modo de aumento de desempenho): na tomada 0 (Desabilitado), na bateria 0 (Desabilitado)
+Memória livre ao terminar: 5502 MB
+
+DuckDB: v1.5.6 (Variegata) 069cc9f9b5 (duckdb.exe, banco aberto só para leitura)
+  enable_external_file_cache=true  enable_object_cache=false  memory_limit=2.0 GiB  preserve_insertion_order=true  temp_directory=C:\Users\ameri\Desktop\TCC\bancos\duckdb\tcc_cnpj.duckdb.tmp  threads=8
+  comandos antes das consultas: SET memory_limit = '2GiB'; SET threads = 8; SET enable_progress_bar = false;
+
+Execução 0 de cada consulta = aquecimento (fora das estatísticas); execuções 1 a 20 = medidas.

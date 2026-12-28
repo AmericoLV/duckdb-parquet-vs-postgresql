@@ -1,0 +1,95 @@
+grupo,item,medida,valor,fonte
+servidor,,lidos_bytes,6542565376,"pg_stat_io: reads x op_bytes, todos os processos"
+servidor,,gravados_bytes,2239373312,"pg_stat_io: writes x op_bytes, todos os processos"
+servidor,,estendidos_bytes,1329324032,pg_stat_io: extends x op_bytes (arquivos aumentados no COPY)
+servidor,,wal_bytes,1450687860,pg_stat_wal: wal_bytes
+servidor,,temporarios_bytes,371990528,pg_stat_database (tcc_cnpj): temp_bytes
+servidor,,temporarios_arquivos,64,pg_stat_database (tcc_cnpj): temp_files
+servidor,,checkpoints_por_tempo,0,pg_stat_checkpointer: num_timed
+servidor,,checkpoints_pedidos,3,pg_stat_checkpointer: num_requested
+computador,,memoria_livre_antes_mb,5885.1,memória física livre logo antes da etapa 2
+computador,,memoria_livre_depois_mb,5623.3,memória física livre logo depois da etapa 2
+processo,autovacuum worker/relation/normal,estendidos_bytes,16384,pg_stat_io: extends x op_bytes
+processo,background worker/relation/bulkread,lidos_bytes,732954624,pg_stat_io: reads x op_bytes
+processo,background worker/relation/bulkread,gravados_bytes,731119616,pg_stat_io: writes x op_bytes
+processo,background worker/relation/normal,lidos_bytes,320970752,pg_stat_io: reads x op_bytes
+processo,checkpointer/relation/normal,gravados_bytes,93585408,pg_stat_io: writes x op_bytes
+processo,client backend/relation/bulkread,lidos_bytes,4406640640,pg_stat_io: reads x op_bytes
+processo,client backend/relation/bulkread,gravados_bytes,125566976,pg_stat_io: writes x op_bytes
+processo,client backend/relation/bulkwrite,lidos_bytes,28188672,pg_stat_io: reads x op_bytes
+processo,client backend/relation/bulkwrite,gravados_bytes,1289101312,pg_stat_io: writes x op_bytes
+processo,client backend/relation/bulkwrite,estendidos_bytes,1328652288,pg_stat_io: extends x op_bytes
+processo,client backend/relation/normal,lidos_bytes,1053425664,pg_stat_io: reads x op_bytes
+processo,client backend/relation/normal,estendidos_bytes,655360,pg_stat_io: extends x op_bytes
+processo,client backend/relation/vacuum,lidos_bytes,385024,pg_stat_io: reads x op_bytes
+tabela,natureza_juridica,tabela_bytes,49152,pg_table_size
+tabela,natureza_juridica,indices_bytes,16384,pg_indexes_size
+tabela,natureza_juridica,total_bytes,65536,pg_total_relation_size
+tabela,natureza_juridica,paginas_lidas,0,pg_statio_user_tables: heap_blks_read (páginas de 8 kB)
+tabela,natureza_juridica,paginas_achadas_no_cache,11,pg_statio_user_tables: heap_blks_hit
+tabela,natureza_juridica,leituras_sequenciais,3,pg_stat_user_tables: seq_scan
+tabela,natureza_juridica,buscas_por_indice,0,pg_stat_user_tables: idx_scan
+tabela,qualificacao_socio,tabela_bytes,49152,pg_table_size
+tabela,qualificacao_socio,indices_bytes,16384,pg_indexes_size
+tabela,qualificacao_socio,total_bytes,65536,pg_total_relation_size
+tabela,qualificacao_socio,paginas_lidas,0,pg_statio_user_tables: heap_blks_read (páginas de 8 kB)
+tabela,qualificacao_socio,paginas_achadas_no_cache,11,pg_statio_user_tables: heap_blks_hit
+tabela,qualificacao_socio,leituras_sequenciais,3,pg_stat_user_tables: seq_scan
+tabela,qualificacao_socio,buscas_por_indice,0,pg_stat_user_tables: idx_scan
+tabela,pais,tabela_bytes,57344,pg_table_size
+tabela,pais,indices_bytes,16384,pg_indexes_size
+tabela,pais,total_bytes,73728,pg_total_relation_size
+tabela,pais,paginas_lidas,0,pg_statio_user_tables: heap_blks_read (páginas de 8 kB)
+tabela,pais,paginas_achadas_no_cache,23,pg_statio_user_tables: heap_blks_hit
+tabela,pais,leituras_sequenciais,4,pg_stat_user_tables: seq_scan
+tabela,pais,buscas_por_indice,0,pg_stat_user_tables: idx_scan
+tabela,municipio,tabela_bytes,303104,pg_table_size
+tabela,municipio,indices_bytes,147456,pg_indexes_size
+tabela,municipio,total_bytes,450560,pg_total_relation_size
+tabela,municipio,paginas_lidas,0,pg_statio_user_tables: heap_blks_read (páginas de 8 kB)
+tabela,municipio,paginas_achadas_no_cache,454,pg_statio_user_tables: heap_blks_hit
+tabela,municipio,leituras_sequenciais,3,pg_stat_user_tables: seq_scan
+tabela,municipio,buscas_por_indice,0,pg_stat_user_tables: idx_scan
+tabela,atividade_economica,tabela_bytes,172032,pg_table_size
+tabela,atividade_economica,indices_bytes,49152,pg_indexes_size
+tabela,atividade_economica,total_bytes,221184,pg_total_relation_size
+tabela,atividade_economica,paginas_lidas,0,pg_statio_user_tables: heap_blks_read (páginas de 8 kB)
+tabela,atividade_economica,paginas_achadas_no_cache,253,pg_statio_user_tables: heap_blks_hit
+tabela,atividade_economica,leituras_sequenciais,4,pg_stat_user_tables: seq_scan
+tabela,atividade_economica,buscas_por_indice,0,pg_stat_user_tables: idx_scan
+tabela,motivo_situacao_cadastral,tabela_bytes,49152,pg_table_size
+tabela,motivo_situacao_cadastral,indices_bytes,16384,pg_indexes_size
+tabela,motivo_situacao_cadastral,total_bytes,65536,pg_total_relation_size
+tabela,motivo_situacao_cadastral,paginas_lidas,0,pg_statio_user_tables: heap_blks_read (páginas de 8 kB)
+tabela,motivo_situacao_cadastral,paginas_achadas_no_cache,11,pg_statio_user_tables: heap_blks_hit
+tabela,motivo_situacao_cadastral,leituras_sequenciais,3,pg_stat_user_tables: seq_scan
+tabela,motivo_situacao_cadastral,buscas_por_indice,0,pg_stat_user_tables: idx_scan
+tabela,estabelecimento_empresarial,tabela_bytes,875839488,pg_table_size
+tabela,estabelecimento_empresarial,indices_bytes,117137408,pg_indexes_size
+tabela,estabelecimento_empresarial,total_bytes,992976896,pg_total_relation_size
+tabela,estabelecimento_empresarial,paginas_lidas,735232,pg_statio_user_tables: heap_blks_read (páginas de 8 kB)
+tabela,estabelecimento_empresarial,paginas_achadas_no_cache,10251834,pg_statio_user_tables: heap_blks_hit
+tabela,estabelecimento_empresarial,leituras_sequenciais,21,pg_stat_user_tables: seq_scan
+tabela,estabelecimento_empresarial,buscas_por_indice,6976372,pg_stat_user_tables: idx_scan
+tabela,estabelecimento_cnae_secundaria,tabela_bytes,312459264,pg_table_size
+tabela,estabelecimento_cnae_secundaria,indices_bytes,242843648,pg_indexes_size
+tabela,estabelecimento_cnae_secundaria,total_bytes,555302912,pg_total_relation_size
+tabela,estabelecimento_cnae_secundaria,paginas_lidas,36080,pg_statio_user_tables: heap_blks_read (páginas de 8 kB)
+tabela,estabelecimento_cnae_secundaria,paginas_achadas_no_cache,340810,pg_statio_user_tables: heap_blks_hit
+tabela,estabelecimento_cnae_secundaria,leituras_sequenciais,11,pg_stat_user_tables: seq_scan
+tabela,estabelecimento_cnae_secundaria,buscas_por_indice,0,pg_stat_user_tables: idx_scan
+tabela,socio,tabela_bytes,87875584,pg_table_size
+tabela,socio,indices_bytes,17743872,pg_indexes_size
+tabela,socio,total_bytes,105619456,pg_total_relation_size
+tabela,socio,paginas_lidas,8689,pg_statio_user_tables: heap_blks_read (páginas de 8 kB)
+tabela,socio,paginas_achadas_no_cache,109873,pg_statio_user_tables: heap_blks_hit
+tabela,socio,leituras_sequenciais,12,pg_stat_user_tables: seq_scan
+tabela,socio,buscas_por_indice,0,pg_stat_user_tables: idx_scan
+tabela,faz_parte,tabela_bytes,52338688,pg_table_size
+tabela,faz_parte,indices_bytes,40345600,pg_indexes_size
+tabela,faz_parte,total_bytes,92684288,pg_total_relation_size
+tabela,faz_parte,paginas_lidas,4336,pg_statio_user_tables: heap_blks_read (páginas de 8 kB)
+tabela,faz_parte,paginas_achadas_no_cache,60048,pg_statio_user_tables: heap_blks_hit
+tabela,faz_parte,leituras_sequenciais,11,pg_stat_user_tables: seq_scan
+tabela,faz_parte,buscas_por_indice,0,pg_stat_user_tables: idx_scan
+banco,tcc_cnpj,tamanho_bytes,1756198579,pg_database_size

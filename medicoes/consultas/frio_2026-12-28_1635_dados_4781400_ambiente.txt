@@ -1,0 +1,16 @@
+Consultas a frio: 28/12/2026 16:35 a 16:46
+Computador: Windows-11-10.0.26300-SP0, 8 processadores lógicos
+Turbo do processador (modo de aumento de desempenho): na tomada 0 (Desabilitado), na bateria 0 (Desabilitado)
+Memória livre ao terminar: 8721 MB
+
+DuckDB: v1.5.6 (Variegata) 069cc9f9b5 (duckdb.exe, banco aberto só para leitura)
+  enable_external_file_cache=true  enable_object_cache=false  memory_limit=2.0 GiB  preserve_insertion_order=true  temp_directory=C:\Users\ameri\Desktop\TCC\bancos\duckdb\tcc_cnpj.duckdb.tmp  threads=8
+  comandos antes das consultas: SET memory_limit = '2GiB'; SET threads = 8; SET enable_progress_bar = false;
+
+PostgreSQL: 17.11 (banco tcc_cnpj)
+  shared_buffers=2GB  work_mem=256MB  hash_mem_multiplier=2  maintenance_work_mem=2047MB  effective_cache_size=4GB  max_parallel_workers_per_gather=7  max_parallel_maintenance_workers=7  max_parallel_workers=8  max_worker_processes=8  parallel_leader_participation=on  random_page_cost=4  jit=on  ordenacao_do_banco=C
+  pgbench (PostgreSQL) 17.11
+  comando: C:\Program Files\PostgreSQL\17\bin\pgbench.exe -n -c 1 -j 1 -t N -M simple -f C:\Users\ameri\Desktop\TCC\consultas\Cnn.sql -l --log-prefix=<log>/Cnn -h localhost -p 5432 -U postgres tcc_cnpj
+  índices das consultas no banco: 24
+
+Ciclo antes de cada execução: parar o serviço postgresql-x64-17; RAMMap -Ew -Es -Em -Et; espera de 5 s; no PostgreSQL, iniciar o serviço e esperar mais 5 s.

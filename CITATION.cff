@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "Se usar este código ou estas medições, cite-os como abaixo."
+title: "DuckDB/Parquet vs. PostgreSQL: código e medições do benchmark de desempenho como camada de dados para visualização em ambientes de data lake e BI"
+type: software
+authors:
+  - family-names: "Vilefort"
+    given-names: "Américo Lucas Pereira"
+    affiliation: "Universidade Federal dos Vales do Jequitinhonha e Mucuri (UFVJM)"
+repository-code: "https://github.com/AmericoLV/duckdb-parquet-vs-postgresql"
+license: MIT
+version: "1.0.0"
+date-released: 2026-12-28
+keywords:
+  - benchmark
+  - DuckDB
+  - PostgreSQL
+  - Apache Parquet
+  - data lake
+  - business intelligence
+  - CNPJ
+abstract: "Código, consultas e medições de um Trabalho de Conclusão de Curso do curso de Sistemas de Informação da UFVJM, que compara o DuckDB lendo arquivos Parquet e o PostgreSQL como camada de dados para a visualização de análises, com os dados abertos do CNPJ."

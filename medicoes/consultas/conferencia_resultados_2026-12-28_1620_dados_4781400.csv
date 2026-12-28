@@ -1,0 +1,26 @@
+consulta,titulo,linhas_postgresql,soma_postgresql,linhas_duckdb,soma_duckdb,situacao
+C01,Indicadores gerais do painel,1,dfa08f5e49fcce32,1,dfa08f5e49fcce32,igual
+C02,Estabelecimentos por UF e situação cadastral,139,446f2e53e5acbf81,139,446f2e53e5acbf81,igual
+C03,Aberturas de estabelecimentos por ano,27,3c6535a64057595f,27,3c6535a64057595f,igual
+C04,"Simples Nacional e MEI entre os ativos, por UF",28,41e348846ccb595f,28,41e348846ccb595f,igual
+C05,Os 20 municípios com mais estabelecimentos ativos,20,356eb1c4ec31ac2a,20,356eb1c4ec31ac2a,igual
+C06,Motivos das baixas,10,59ba7322cd076715,10,59ba7322cd076715,igual
+C07,As 15 atividades secundárias mais frequentes,15,db5a23b9f6cfa2cb,15,db5a23b9f6cfa2cb,igual
+C08,Quantidade de CNAEs secundárias por estabelecimento ativo,99,0ef43e371a7e8e07,99,0ef43e371a7e8e07,igual
+C09,Faixa etária dos sócios de estabelecimentos ativos,10,bbeeff041f1d0f42,10,bbeeff041f1d0f42,igual
+C10,Os 3 municípios com mais ativos em cada UF,80,6f654138571347e1,80,6f654138571347e1,igual
+C11,"Capital social das matrizes ativas, por porte",4,f840fc96cd362f65,4,f840fc96cd362f65,igual
+C12,Busca por parte do nome fantasia,20,2c59d1a9081470e4,20,2c59d1a9081470e4,igual
+C13,Ficha de um estabelecimento (todas as colunas),1,6c5e05c6ce522d0a,1,6c5e05c6ce522d0a,igual
+C14,Estabelecimentos de uma empresa,486,f889b10b4cb71e8d,486,f889b10b4cb71e8d,igual
+C15,Sócios por país de origem,62,9b26c6ea3dd86748,62,9b26c6ea3dd86748,igual
+C16,Sócios por qualificação,28,324bf0d9d06b15dd,28,324bf0d9d06b15dd,igual
+C17,Sócios por país de origem e qualificação,150,e311ca4a974288bd,150,e311ca4a974288bd,igual
+C18,Sócios por número de empresas,43,1e1edd69ee0cd4dc,43,1e1edd69ee0cd4dc,igual
+C19,Estabelecimentos com uma atividade econômica de interesse,23805,73550abbc840263b,23805,73550abbc840263b,igual
+C20,Estabelecimentos por atividade econômica e natureza jurídica,8419,2286eb75b6171854,8419,2286eb75b6171854,igual
+C21,Estabelecimentos por atividade econômica e município,2289,24dfe3412ab9bbdb,2289,24dfe3412ab9bbdb,igual
+C22,Estabelecimentos por natureza jurídica e município,82842,1b894d6df1fb406c,82842,1b894d6df1fb406c,igual
+C23,Estabelecimentos com sócio de um país de origem de interesse,315,06b9eaf25eefbded,315,06b9eaf25eefbded,igual
+C24,Estabelecimentos sem sócios,3136393,e16b248be7011733,3136393,e16b248be7011733,igual
+C25,Estabelecimentos ligados a um sócio de nome dado,510,41f47631c6d685a5,510,41f47631c6d685a5,igual

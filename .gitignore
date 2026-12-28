@@ -1,0 +1,33 @@
+# Dados: o zip da Receita (7,16 GB), os CSVs e os Parquet (1,5 GB) são baixados ou gerados
+# pelas etapas 1 a 3 (veja o README). Ficam só o recibo e o relatório do recorte.
+dados/*
+!dados/csv/
+dados/csv/*
+!dados/csv/contagens.json
+!dados/csv/relatorio_recorte.txt
+
+# Programas externos: baixe o duckdb.exe e o RAMMap64.exe pelos endereços do README
+ferramentas/
+
+# Banco DuckDB (só as views) e os arquivos temporários dele, gerados pela etapa 3
+bancos/duckdb/*.duckdb
+bancos/duckdb/*.duckdb.wal
+bancos/duckdb/*.tmp/
+
+# Documentos que entram depois da defesa
+documentacao/tcc/TCC_*.docx
+documentacao/tcc/TCC_*.pdf
+documentacao/apresentacao/
+
+# Python e editores
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.vscode/
+.idea/
+
+# Arquivos temporários do Windows e do Office
+~$*
+*.tmp
+Thumbs.db
+desktop.ini

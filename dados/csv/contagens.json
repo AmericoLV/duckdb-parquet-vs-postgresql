@@ -1,0 +1,19 @@
+{
+  "cnae": [
+    "4781400"
+  ],
+  "limite": null,
+  "gerado_em": "2026-11-02T18:39:03",
+  "tabelas": {
+    "natureza_juridica": 91,
+    "qualificacao_socio": 69,
+    "pais": 258,
+    "municipio": 5572,
+    "atividade_economica": 1359,
+    "motivo_situacao_cadastral": 64,
+    "estabelecimento_empresarial": 3712955,
+    "estabelecimento_cnae_secundaria": 5981358,
+    "socio": 788875,
+    "faz_parte": 995013
+  }
+}

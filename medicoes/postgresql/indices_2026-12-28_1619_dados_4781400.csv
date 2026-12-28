@@ -1,0 +1,26 @@
+indice,tabela,metodo,colunas,segundos,tamanho_bytes
+ix_estab_situacao_cadastral,estabelecimento_empresarial,btree,situacao_cadastral,1.89,25755648
+ix_estab_opcao_mei,estabelecimento_empresarial,btree,opcao_mei,1.90,25755648
+ix_estab_opcao_simples,estabelecimento_empresarial,btree,opcao_simples,1.86,25755648
+ix_estab_uf,estabelecimento_empresarial,btree,uf,2.36,25763840
+ix_estab_data_inicio_atividade,estabelecimento_empresarial,btree,data_inicio_atividade,1.61,26664960
+ix_estab_municipio,estabelecimento_empresarial,btree,municipio,2.10,26222592
+ix_estab_motivo_situacao_cadastral,estabelecimento_empresarial,btree,motivo_situacao_cadastral,1.80,25763840
+ix_estab_identificador_matriz_filial,estabelecimento_empresarial,btree,identificador_matriz_filial,1.56,25755648
+ix_estab_porte_empresa,estabelecimento_empresarial,btree,porte_empresa,1.62,25755648
+ix_estab_capital_social,estabelecimento_empresarial,btree,capital_social,3.63,83623936
+ix_estab_natureza_juridica,estabelecimento_empresarial,btree,natureza_juridica,1.95,25755648
+ix_estab_nome_fantasia_trgm,estabelecimento_empresarial,gin,nome_fantasia gin_trgm_ops,14.01,72826880
+ix_cnae_secundaria_codigo_cnae,estabelecimento_cnae_secundaria,btree,codigo_cnae,2.58,41607168
+ix_socio_pais,socio,btree,pais,0.71,5496832
+ix_socio_qualificacao_socio,socio,btree,qualificacao_socio,0.70,5496832
+ix_socio_faixa_etaria,socio,btree,faixa_etaria,0.72,5496832
+ix_socio_nome_socio,socio,btree,nome_socio,1.35,32915456
+ix_socio_cnpj_cpf_socio,socio,btree,cnpj_cpf_socio,1.07,18677760
+ix_faz_parte_estabelecimento,faz_parte,btree,"cnpj_basico, cnpj_ordem",1.22,24788992
+ix_municipio_descricao,municipio,btree,descricao,0.17,188416
+ix_motivo_situacao_cadastral_descricao,motivo_situacao_cadastral,btree,descricao,0.24,16384
+ix_atividade_economica_descricao,atividade_economica,btree,descricao,0.23,131072
+ix_pais_descricao,pais,btree,descricao,0.13,16384
+ix_qualificacao_socio_descricao,qualificacao_socio,btree,descricao,0.13,16384
+total,,,,45.54,550248448

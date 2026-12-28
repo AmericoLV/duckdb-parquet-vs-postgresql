@@ -1,0 +1,51 @@
+RELATÓRIO DO RECORTE - base CNPJ da Receita Federal
+Gerado em: 02/11/2026 18:39   duração: 8.5 min
+Origem: C:\Users\ameri\Desktop\origem\Base de Dados.zip
+CNAE principal: 4781400
+
+LINHAS POR TABELA
+  natureza_juridica                              91
+  qualificacao_socio                             69
+  pais                                          258
+  municipio                                   5.572
+  atividade_economica                         1.359
+  motivo_situacao_cadastral                      64
+  estabelecimento_empresarial             3.712.955
+  estabelecimento_cnae_secundaria         5.981.358
+  socio                                     788.875
+  faz_parte                                 995.013
+
+ESTABELECIMENTO EMPRESARIAL (estabelecimento + empresa + SIMPLES numa tabela só)
+  empresas distintas (cnpj_basico) ........      3.574.559
+  linhas que repetem os dados da empresa ..        138.396  (outro estabelecimento da mesma empresa)
+  empresas sem estabelecimento ............              0
+  vínculos sócio x estabelecimento ........        995.013  (tabela faz_parte)
+
+COMPOSIÇÃO DO RECORTE
+  estabelecimentos lidos na base ......     72.789.638
+  com o CNAE como principal ...........      3.712.955
+  com o CNAE só como secundária .......      2.373.643  (ficam de fora)
+  com alguma CNAE secundária ..........      1.710.733  (46.1%)
+  CNAEs secundárias, no total .........      5.981.358  (1,61 por estabelecimento)
+  empresas com registro no SIMPLES ....      2.871.036
+  situação cadastral dos estabelecimentos do recorte:
+    ativa                   1.020.712  (27.5%)
+    baixada                 2.106.447  (56.7%)
+    inapta                    569.486  (15.3%)
+    nula                        5.966  ( 0.2%)
+    suspensa                   10.344  ( 0.3%)
+
+CONSISTÊNCIA (para as chaves estrangeiras funcionarem)
+  estabelecimentos sem empresa no arquivo Empresas, removidos: 0 (com 0 linhas de CNAE secundária)
+  códigos usados que não existem na tabela da Receita (entraram como "CÓDIGO SEM DESCRIÇÃO NA TABELA DA RECEITA"):
+    qualificacao_socio: 36 (6 linhas)
+    pais: 8 (1 linhas), 367 (6 linhas), 699 (1 linhas)
+    motivo_situacao_cadastral: 32 (1.038 linhas)
+
+TRATAMENTOS APLICADOS (origem: descrição = ocorrências; exemplos)
+  Empresas: registro com aspas dentro de um campo (lido pelo leitor CSV completo) = 121
+  Estabelecimentos: CNAE secundária repetida no mesmo estabelecimento (entrou uma vez) = 59
+  Estabelecimentos: país vazio em estabelecimento do Brasil virou 105 (BRASIL) = 3.670.439
+  Estabelecimentos: registro com aspas dentro de um campo (lido pelo leitor CSV completo) = 1.345
+  Estabelecimentos: registro com quebra de linha dentro de um campo (linhas juntadas) = 7
+  Socios: país vazio em sócio pessoa jurídica ou física virou 105 (BRASIL) = 788.187

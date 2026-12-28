@@ -1,0 +1,18 @@
+Geração dos arquivos Parquet: 28/12/2026 15:37
+DuckDB: v1.5.6 (Variegata) 069cc9f9b5
+threads=8  memory_limit=2.0 GiB  preserve_insertion_order=true  compressão=snappy
+Memória livre do computador: 7811 MB antes, 7627 MB depois
+Dados: C:\Users\ameri\Desktop\TCC\dados\csv
+
+tabela                                   linhas     CSV (bytes) Parquet (bytes)
+natureza_juridica                            91            4015            2507
+qualificacao_socio                           69            2208            1738
+pais                                        258            4669            4609
+municipio                                  5572           97058           74507
+atividade_economica                        1359           86945           35865
+motivo_situacao_cadastral                    64            2771            2149
+estabelecimento_empresarial             3712955       924854453       358555261
+estabelecimento_cnae_secundaria         5981358       131585254        23775096
+socio                                    788875        64684360        24081059
+faz_parte                                995013        20755047         9527581
+total                                  11485614      1142076780       416060372

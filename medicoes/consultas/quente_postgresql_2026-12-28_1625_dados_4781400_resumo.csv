@@ -1,0 +1,26 @@
+consulta,titulo,execucoes,mediana_s,media_s,menor_s,maior_s,desvio_padrao_s,aquecimento_s,memoria_livre_antes_mb
+C01,Indicadores gerais do painel,20,3.106469,3.137541,3.008811,3.433004,0.100899,3.765318,5501
+C02,Estabelecimentos por UF e situação cadastral,20,0.625096,0.628650,0.600286,0.681962,0.021922,0.624634,5436
+C03,Aberturas de estabelecimentos por ano,20,0.511300,0.517565,0.491427,0.547132,0.017455,0.524166,5421
+C04,"Simples Nacional e MEI entre os ativos, por UF",20,0.442433,0.449224,0.423549,0.519420,0.025870,0.492991,5389
+C05,Os 20 municípios com mais estabelecimentos ativos,20,0.900582,0.902990,0.863400,1.020768,0.036221,1.224419,5379
+C06,Motivos das baixas,20,0.532835,0.539703,0.517385,0.585086,0.020902,0.592240,5437
+C07,As 15 atividades secundárias mais frequentes,20,0.758688,0.779303,0.727677,0.895294,0.048690,0.742664,5424
+C08,Quantidade de CNAEs secundárias por estabelecimento ativo,20,7.129218,7.122275,6.960879,7.253052,0.075453,7.182085,5416
+C09,Faixa etária dos sócios de estabelecimentos ativos,20,0.802554,0.805811,0.761417,0.902093,0.040201,0.881254,5530
+C10,Os 3 municípios com mais ativos em cada UF,20,0.907355,0.920088,0.868614,1.050420,0.049852,1.285397,5495
+C11,"Capital social das matrizes ativas, por porte",20,0.963927,0.968907,0.939546,1.022765,0.023440,1.397764,5534
+C12,Busca por parte do nome fantasia,20,0.018103,0.018120,0.017806,0.018587,0.000199,0.043695,5538
+C13,Ficha de um estabelecimento (todas as colunas),20,0.000357,0.000340,0.000277,0.000448,0.000047,0.011208,5544
+C14,Estabelecimentos de uma empresa,20,0.001752,0.001776,0.001198,0.002321,0.000393,0.023279,5548
+C15,Sócios por país de origem,20,0.240008,0.241214,0.224988,0.274143,0.011080,0.239363,5537
+C16,Sócios por qualificação,20,0.244675,0.247319,0.231153,0.280764,0.012697,0.256367,5523
+C17,Sócios por país de origem e qualificação,20,0.743340,0.762315,0.724376,0.847299,0.039249,0.832573,5491
+C18,Sócios por número de empresas,20,2.061367,2.069599,2.006953,2.163184,0.043376,2.151434,5496
+C19,Estabelecimentos com uma atividade econômica de interesse,20,0.240727,0.244923,0.228910,0.267993,0.012236,0.300913,5531
+C20,Estabelecimentos por atividade econômica e natureza jurídica,20,0.229087,0.238618,0.211974,0.283456,0.020573,0.258897,5457
+C21,Estabelecimentos por atividade econômica e município,20,0.225929,0.231819,0.214635,0.253546,0.012100,0.266532,5431
+C22,Estabelecimentos por natureza jurídica e município,20,0.216782,0.224802,0.209768,0.276341,0.019320,0.367450,5399
+C23,Estabelecimentos com sócio de um país de origem de interesse,20,0.002739,0.002765,0.002631,0.003191,0.000130,0.027504,5449
+C24,Estabelecimentos sem sócios,20,6.725307,6.735431,6.623161,7.000770,0.086630,7.137613,5459
+C25,Estabelecimentos ligados a um sócio de nome dado,20,0.003450,0.003458,0.003288,0.003821,0.000119,0.022958,5493

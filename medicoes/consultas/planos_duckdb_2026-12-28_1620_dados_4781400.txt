@@ -1,0 +1,2960 @@
+=== C01 Indicadores gerais do painel
+┌─────────────────────────────────────┐
+│┌───────────────────────────────────┐│
+││    Query Profiling Information    ││
+│└───────────────────────────────────┘│
+└─────────────────────────────────────┘
+EXPLAIN ANALYZE SELECT COUNT(*)                                       AS estabelecimentos,        COUNT(*) FILTER (WHERE situacao_cadastral = 2) AS ativos,        COUNT(*) FILTER (WHERE opcao_mei)              AS optantes_mei,        COUNT(DISTINCT cnpj_basico)                    AS empresas FROM estabelecimento_empresarial;
+┌────────────────────────────────────────────────┐
+│┌──────────────────────────────────────────────┐│
+││              Total Time: 0.219s              ││
+│└──────────────────────────────────────────────┘│
+└────────────────────────────────────────────────┘
+┌───────────────────────────┐
+│           QUERY           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│      EXPLAIN_ANALYZE      │
+│    ────────────────────   │
+│                           │
+│           0 rows          │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│    UNGROUPED_AGGREGATE    │
+│    ────────────────────   │
+│        Aggregates:        │
+│        count_star()       │
+│ count_star() FILTER (WHERE│
+│       #0) Filter: #0      │
+│ count_star() FILTER (WHERE│
+│       #1) Filter: #1      │
+│     count(DISTINCT #2)    │
+│                           │
+│                           │
+│                           │
+│           1 row           │
+│           0.61s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│  (situacao_cadastral = 2) │
+│         opcao_mei         │
+│        cnpj_basico        │
+│                           │
+│                           │
+│                           │
+│       3,712,955 rows      │
+│           0.03s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         TABLE_SCAN        │
+│    ────────────────────   │
+│         Function:         │
+│        READ_PARQUET       │
+│                           │
+│        Projections:       │
+│        cnpj_basico        │
+│     situacao_cadastral    │
+│         opcao_mei         │
+│                           │
+│    Total Files Read: 1    │
+│                           │
+│        Filename(s):       │
+│       dados/parquet       │
+│/estabelecimento_empresaria│
+│         l.parquet         │
+│                           │
+│                           │
+│                           │
+│       3,712,955 rows      │
+│           0.36s           │
+└───────────────────────────┘
+
+
+=== C02 Estabelecimentos por UF e situação cadastral
+┌─────────────────────────────────────┐
+│┌───────────────────────────────────┐│
+││    Query Profiling Information    ││
+│└───────────────────────────────────┘│
+└─────────────────────────────────────┘
+EXPLAIN ANALYZE SELECT uf, situacao_cadastral, COUNT(*) AS estabelecimentos FROM estabelecimento_empresarial GROUP BY uf, situacao_cadastral ORDER BY uf, situacao_cadastral;
+┌────────────────────────────────────────────────┐
+│┌──────────────────────────────────────────────┐│
+││              Total Time: 0.0476s             ││
+│└──────────────────────────────────────────────┘│
+└────────────────────────────────────────────────┘
+┌───────────────────────────┐
+│           QUERY           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│      EXPLAIN_ANALYZE      │
+│    ────────────────────   │
+│                           │
+│           0 rows          │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│             #0            │
+│__internal_decompress_integ│
+│    ral_smallint(#1, 1)    │
+│             #2            │
+│                           │
+│                           │
+│                           │
+│          139 rows         │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│          ORDER_BY         │
+│    ────────────────────   │
+│       tcc_cnpj.main       │
+│.estabelecimento_empresaria│
+│          l.uf ASC         │
+│       tcc_cnpj.main       │
+│.estabelecimento_empresaria│
+│  l.situacao_cadastral ASC │
+│                           │
+│                           │
+│                           │
+│          139 rows         │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│             #0            │
+│__internal_compress_integra│
+│     l_utinyint(#1, 1)     │
+│             #2            │
+│                           │
+│                           │
+│                           │
+│          139 rows         │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│             #0            │
+│__internal_decompress_integ│
+│    ral_smallint(#1, 1)    │
+│             #2            │
+│                           │
+│                           │
+│                           │
+│          139 rows         │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│       HASH_GROUP_BY       │
+│    ────────────────────   │
+│          Groups:          │
+│             #0            │
+│             #1            │
+│                           │
+│        Aggregates:        │
+│        count_star()       │
+│                           │
+│                           │
+│                           │
+│          139 rows         │
+│           0.23s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│             uf            │
+│     situacao_cadastral    │
+│                           │
+│                           │
+│                           │
+│       3,712,955 rows      │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│__internal_compress_integra│
+│     l_utinyint(#0, 1)     │
+│             #1            │
+│                           │
+│                           │
+│                           │
+│       3,712,955 rows      │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         TABLE_SCAN        │
+│    ────────────────────   │
+│         Function:         │
+│        READ_PARQUET       │
+│                           │
+│        Projections:       │
+│     situacao_cadastral    │
+│             uf            │
+│                           │
+│    Total Files Read: 1    │
+│                           │
+│        Filename(s):       │
+│       dados/parquet       │
+│/estabelecimento_empresaria│
+│         l.parquet         │
+│                           │
+│                           │
+│                           │
+│       3,712,955 rows      │
+│           0.04s           │
+└───────────────────────────┘
+
+
+=== C03 Aberturas de estabelecimentos por ano
+┌─────────────────────────────────────┐
+│┌───────────────────────────────────┐│
+││    Query Profiling Information    ││
+│└───────────────────────────────────┘│
+└─────────────────────────────────────┘
+EXPLAIN ANALYZE SELECT EXTRACT(YEAR FROM data_inicio_atividade) AS ano,        COUNT(*)                                 AS aberturas FROM estabelecimento_empresarial WHERE data_inicio_atividade >= DATE '2000-01-01' GROUP BY ano ORDER BY ano;
+┌────────────────────────────────────────────────┐
+│┌──────────────────────────────────────────────┐│
+││              Total Time: 0.0272s             ││
+│└──────────────────────────────────────────────┘│
+└────────────────────────────────────────────────┘
+┌───────────────────────────┐
+│           QUERY           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│      EXPLAIN_ANALYZE      │
+│    ────────────────────   │
+│                           │
+│           0 rows          │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│__internal_decompress_integ│
+│    ral_bigint(#0, 1943)   │
+│             #1            │
+│                           │
+│                           │
+│                           │
+│          27 rows          │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│          ORDER_BY         │
+│    ────────────────────   │
+│   main.date_part('year',  │
+│        tcc_cnpj.main      │
+│.estabelecimento_empresaria│
+│  l.data_inicio_atividade) │
+│             ASC           │
+│                           │
+│                           │
+│                           │
+│          27 rows          │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│__internal_compress_integra│
+│    l_utinyint(#0, 1943)   │
+│             #1            │
+│                           │
+│                           │
+│                           │
+│          27 rows          │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│__internal_decompress_integ│
+│    ral_bigint(#0, 1943)   │
+│             #1            │
+│                           │
+│                           │
+│                           │
+│          27 rows          │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│   PERFECT_HASH_GROUP_BY   │
+│    ────────────────────   │
+│         Groups: #0        │
+│                           │
+│        Aggregates:        │
+│        count_star()       │
+│                           │
+│                           │
+│                           │
+│          27 rows          │
+│           0.03s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│__internal_compress_integra│
+│     l_utinyint("year"     │
+│  (data_inicio_atividade), │
+│            1943)          │
+│                           │
+│                           │
+│                           │
+│       3,003,930 rows      │
+│           0.04s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         TABLE_SCAN        │
+│    ────────────────────   │
+│         Function:         │
+│        READ_PARQUET       │
+│                           │
+│        Projections:       │
+│   data_inicio_atividade   │
+│                           │
+│          Filters:         │
+│  data_inicio_atividade>=  │
+│     '2000-01-01'::DATE    │
+│                           │
+│    Total Files Read: 1    │
+│                           │
+│        Filename(s):       │
+│       dados/parquet       │
+│/estabelecimento_empresaria│
+│         l.parquet         │
+│                           │
+│                           │
+│                           │
+│       3,003,930 rows      │
+│           0.05s           │
+└───────────────────────────┘
+
+
+=== C04 Simples Nacional e MEI entre os ativos, por UF
+┌─────────────────────────────────────┐
+│┌───────────────────────────────────┐│
+││    Query Profiling Information    ││
+│└───────────────────────────────────┘│
+└─────────────────────────────────────┘
+EXPLAIN ANALYZE SELECT uf,        COUNT(*)                              AS ativos,        COUNT(*) FILTER (WHERE opcao_simples) AS optantes_simples,        COUNT(*) FILTER (WHERE opcao_mei)     AS optantes_mei,        ROUND(100.0 * COUNT(*) FILTER (WHERE opcao_mei) / COUNT(*), 1)                                              AS percentual_mei FROM estabelecimento_empresarial WHERE situacao_cadastral = 2 GROUP BY uf ORDER BY uf;
+┌────────────────────────────────────────────────┐
+│┌──────────────────────────────────────────────┐│
+││              Total Time: 0.0477s             ││
+│└──────────────────────────────────────────────┘│
+└────────────────────────────────────────────────┘
+┌───────────────────────────┐
+│           QUERY           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│      EXPLAIN_ANALYZE      │
+│    ────────────────────   │
+│                           │
+│           0 rows          │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│          ORDER_BY         │
+│    ────────────────────   │
+│       tcc_cnpj.main       │
+│.estabelecimento_empresaria│
+│          l.uf ASC         │
+│                           │
+│                           │
+│                           │
+│          28 rows          │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│             uf            │
+│           ativos          │
+│      optantes_simples     │
+│        optantes_mei       │
+│       percentual_mei      │
+│                           │
+│                           │
+│                           │
+│          28 rows          │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│       HASH_GROUP_BY       │
+│    ────────────────────   │
+│         Groups: #0        │
+│                           │
+│        Aggregates:        │
+│        count_star()       │
+│ count_star() FILTER (WHERE│
+│       #0) Filter: #0      │
+│ count_star() FILTER (WHERE│
+│       #1) Filter: #1      │
+│                           │
+│                           │
+│                           │
+│          28 rows          │
+│           0.08s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│             uf            │
+│       opcao_simples       │
+│         opcao_mei         │
+│                           │
+│                           │
+│                           │
+│       1,020,712 rows      │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         TABLE_SCAN        │
+│    ────────────────────   │
+│         Function:         │
+│        READ_PARQUET       │
+│                           │
+│        Projections:       │
+│             uf            │
+│       opcao_simples       │
+│         opcao_mei         │
+│                           │
+│          Filters:         │
+│    situacao_cadastral=2   │
+│                           │
+│    Total Files Read: 1    │
+│                           │
+│        Filename(s):       │
+│       dados/parquet       │
+│/estabelecimento_empresaria│
+│         l.parquet         │
+│                           │
+│                           │
+│                           │
+│       1,020,712 rows      │
+│           0.18s           │
+└───────────────────────────┘
+
+
+=== C05 Os 20 municípios com mais estabelecimentos ativos
+┌─────────────────────────────────────┐
+│┌───────────────────────────────────┐│
+││    Query Profiling Information    ││
+│└───────────────────────────────────┘│
+└─────────────────────────────────────┘
+EXPLAIN ANALYZE SELECT m.codigo, m.descricao AS municipio, e.uf, COUNT(*) AS ativos FROM estabelecimento_empresarial e JOIN municipio m ON m.codigo = e.municipio WHERE e.situacao_cadastral = 2 GROUP BY m.codigo, m.descricao, e.uf ORDER BY ativos DESC, m.codigo LIMIT 20;
+┌────────────────────────────────────────────────┐
+│┌──────────────────────────────────────────────┐│
+││              Total Time: 0.0575s             ││
+│└──────────────────────────────────────────────┘│
+└────────────────────────────────────────────────┘
+┌───────────────────────────┐
+│           QUERY           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│      EXPLAIN_ANALYZE      │
+│    ────────────────────   │
+│                           │
+│           0 rows          │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│           TOP_N           │
+│    ────────────────────   │
+│          Top: 20          │
+│                           │
+│         Order By:         │
+│     count_star() DESC     │
+│        m.codigo ASC       │
+│                           │
+│                           │
+│                           │
+│          20 rows          │
+│           0.01s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│       HASH_GROUP_BY       │
+│    ────────────────────   │
+│          Groups:          │
+│             #0            │
+│             #1            │
+│             #2            │
+│                           │
+│        Aggregates:        │
+│        count_star()       │
+│                           │
+│                           │
+│                           │
+│         5,565 rows        │
+│           0.14s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│           codigo          │
+│         descricao         │
+│             uf            │
+│                           │
+│                           │
+│                           │
+│       1,020,712 rows      │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         HASH_JOIN         │
+│    ────────────────────   │
+│      Join Type: INNER     │
+│                           │
+│        Conditions:        │
+│     municipio = codigo    ├──────────────┐
+│                           │              │
+│                           │              │
+│                           │              │
+│       1,020,712 rows      │              │
+│           0.02s           │              │
+└─────────────┬─────────────┘              │
+┌─────────────┴─────────────┐┌─────────────┴─────────────┐
+│         TABLE_SCAN        ││         TABLE_SCAN        │
+│    ────────────────────   ││    ────────────────────   │
+│         Function:         ││         Function:         │
+│        READ_PARQUET       ││        READ_PARQUET       │
+│                           ││                           │
+│        Projections:       ││        Projections:       │
+│             uf            ││           codigo          │
+│         municipio         ││         descricao         │
+│                           ││                           │
+│          Filters:         ││    Total Files Read: 1    │
+│    situacao_cadastral=2   ││                           │
+│                           ││        Filename(s):       │
+│      Dynamic Filters:     ││  dados/parquet/municipio  │
+│ optional: municipio>=1 AND││          .parquet         │
+│  optional: municipio<=9997││                           │
+│                           ││                           │
+│    Total Files Read: 1    ││                           │
+│                           ││                           │
+│        Filename(s):       ││           0.00s           │
+│       dados/parquet       ││                           │
+│/estabelecimento_empresaria││                           │
+│         l.parquet         ││                           │
+│                           ││                           │
+│                           ││                           │
+│                           ││                           │
+│       1,020,712 rows      ││         5,572 rows        │
+│           0.12s           ││          (0.00s)          │
+└───────────────────────────┘└───────────────────────────┘
+
+
+=== C06 Motivos das baixas
+┌─────────────────────────────────────┐
+│┌───────────────────────────────────┐│
+││    Query Profiling Information    ││
+│└───────────────────────────────────┘│
+└─────────────────────────────────────┘
+EXPLAIN ANALYZE SELECT mo.codigo, mo.descricao AS motivo, COUNT(*) AS baixados FROM estabelecimento_empresarial e JOIN motivo_situacao_cadastral mo   ON mo.codigo = e.motivo_situacao_cadastral WHERE e.situacao_cadastral = 8 GROUP BY mo.codigo, mo.descricao ORDER BY baixados DESC, mo.codigo LIMIT 10;
+┌────────────────────────────────────────────────┐
+│┌──────────────────────────────────────────────┐│
+││              Total Time: 0.0689s             ││
+│└──────────────────────────────────────────────┘│
+└────────────────────────────────────────────────┘
+┌───────────────────────────┐
+│           QUERY           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│      EXPLAIN_ANALYZE      │
+│    ────────────────────   │
+│                           │
+│           0 rows          │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│           TOP_N           │
+│    ────────────────────   │
+│          Top: 10          │
+│                           │
+│         Order By:         │
+│     count_star() DESC     │
+│       mo.codigo ASC       │
+│                           │
+│                           │
+│                           │
+│          10 rows          │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│__internal_decompress_integ│
+│    ral_smallint(#0, 0)    │
+│             #1            │
+│             #2            │
+│                           │
+│                           │
+│                           │
+│          19 rows          │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│       HASH_GROUP_BY       │
+│    ────────────────────   │
+│          Groups:          │
+│             #0            │
+│             #1            │
+│                           │
+│        Aggregates:        │
+│        count_star()       │
+│                           │
+│                           │
+│                           │
+│          19 rows          │
+│           0.18s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│           codigo          │
+│         descricao         │
+│                           │
+│                           │
+│                           │
+│       2,106,447 rows      │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│__internal_compress_integra│
+│     l_utinyint(#0, 0)     │
+│             #1            │
+│                           │
+│                           │
+│                           │
+│       2,106,447 rows      │
+│           0.01s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         HASH_JOIN         │
+│    ────────────────────   │
+│      Join Type: INNER     │
+│                           │
+│        Conditions:        │
+│ motivo_situacao_cadastral │
+│          = codigo         ├──────────────┐
+│                           │              │
+│                           │              │
+│                           │              │
+│       2,106,447 rows      │              │
+│           0.04s           │              │
+└─────────────┬─────────────┘              │
+┌─────────────┴─────────────┐┌─────────────┴─────────────┐
+│         TABLE_SCAN        ││         TABLE_SCAN        │
+│    ────────────────────   ││    ────────────────────   │
+│         Function:         ││         Function:         │
+│        READ_PARQUET       ││        READ_PARQUET       │
+│                           ││                           │
+│        Projections:       ││        Projections:       │
+│ motivo_situacao_cadastral ││           codigo          │
+│                           ││         descricao         │
+│          Filters:         ││                           │
+│    situacao_cadastral=8   ││    Filters: codigo<=81    │
+│                           ││    Total Files Read: 1    │
+│      Dynamic Filters:     ││                           │
+│         optional:         ││        Filename(s):       │
+│  motivo_situacao_cadastral││       dados/parquet       │
+│     >=0 AND optional:     ││ /motivo_situacao_cadastral│
+│  motivo_situacao_cadastral││          .parquet         │
+│            <=81           ││                           │
+│                           ││                           │
+│    Total Files Read: 1    ││                           │
+│                           ││                           │
+│        Filename(s):       ││           0.00s           │
+│       dados/parquet       ││                           │
+│/estabelecimento_empresaria││                           │
+│         l.parquet         ││                           │
+│                           ││                           │
+│                           ││                           │
+│                           ││                           │
+│       2,106,447 rows      ││          62 rows          │
+│           0.14s           ││          (0.00s)          │
+└───────────────────────────┘└───────────────────────────┘
+
+
+=== C07 As 15 atividades secundárias mais frequentes
+┌─────────────────────────────────────┐
+│┌───────────────────────────────────┐│
+││    Query Profiling Information    ││
+│└───────────────────────────────────┘│
+└─────────────────────────────────────┘
+EXPLAIN ANALYZE SELECT a.codigo, a.descricao AS atividade, COUNT(*) AS estabelecimentos FROM estabelecimento_cnae_secundaria c JOIN atividade_economica a ON a.codigo = c.codigo_cnae GROUP BY a.codigo, a.descricao ORDER BY estabelecimentos DESC, a.codigo LIMIT 15;
+┌────────────────────────────────────────────────┐
+│┌──────────────────────────────────────────────┐│
+││              Total Time: 0.168s              ││
+│└──────────────────────────────────────────────┘│
+└────────────────────────────────────────────────┘
+┌───────────────────────────┐
+│           QUERY           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│      EXPLAIN_ANALYZE      │
+│    ────────────────────   │
+│                           │
+│           0 rows          │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│           TOP_N           │
+│    ────────────────────   │
+│          Top: 15          │
+│                           │
+│         Order By:         │
+│     count_star() DESC     │
+│        a.codigo ASC       │
+│                           │
+│                           │
+│                           │
+│          15 rows          │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│       HASH_GROUP_BY       │
+│    ────────────────────   │
+│          Groups:          │
+│             #0            │
+│             #1            │
+│                           │
+│        Aggregates:        │
+│        count_star()       │
+│                           │
+│                           │
+│                           │
+│         1,151 rows        │
+│           0.78s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│           codigo          │
+│         descricao         │
+│                           │
+│                           │
+│                           │
+│       5,981,358 rows      │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         HASH_JOIN         │
+│    ────────────────────   │
+│      Join Type: INNER     │
+│                           │
+│        Conditions:        │
+│    codigo_cnae = codigo   ├──────────────┐
+│                           │              │
+│                           │              │
+│                           │              │
+│       5,981,358 rows      │              │
+│           0.27s           │              │
+└─────────────┬─────────────┘              │
+┌─────────────┴─────────────┐┌─────────────┴─────────────┐
+│         TABLE_SCAN        ││         TABLE_SCAN        │
+│    ────────────────────   ││    ────────────────────   │
+│         Function:         ││         Function:         │
+│        READ_PARQUET       ││        READ_PARQUET       │
+│                           ││                           │
+│        Projections:       ││        Projections:       │
+│        codigo_cnae        ││           codigo          │
+│                           ││         descricao         │
+│      Dynamic Filters:     ││                           │
+│   optional: codigo_cnae>  ││          Filters:         │
+│   =111301 AND optional:   ││      codigo<=9700500      │
+│  codigo_cnae<=9700500 AND ││                           │
+│  optional: codigo_cnae IN ││    Total Files Read: 1    │
+│         BF(codigo)        ││                           │
+│                           ││        Filename(s):       │
+│    Total Files Read: 1    ││       dados/parquet       │
+│                           ││    /atividade_economica   │
+│        Filename(s):       ││          .parquet         │
+│       dados/parquet       ││                           │
+│/estabelecimento_cnae_secun││                           │
+│       daria.parquet       ││                           │
+│                           ││                           │
+│                           ││           0.00s           │
+│                           ││                           │
+│       5,981,358 rows      ││         1,358 rows        │
+│           0.15s           ││          (0.00s)          │
+└───────────────────────────┘└───────────────────────────┘
+
+
+=== C08 Quantidade de CNAEs secundárias por estabelecimento ativo
+┌─────────────────────────────────────┐
+│┌───────────────────────────────────┐│
+││    Query Profiling Information    ││
+│└───────────────────────────────────┘│
+└─────────────────────────────────────┘
+EXPLAIN ANALYZE SELECT COALESCE(s.quantidade, 0) AS cnaes_secundarias,        COUNT(*)                  AS estabelecimentos FROM estabelecimento_empresarial e LEFT JOIN (SELECT cnpj_basico, cnpj_ordem, COUNT(*) AS quantidade            FROM estabelecimento_cnae_secundaria            GROUP BY cnpj_basico, cnpj_ordem) s        ON s.cnpj_basico = e.cnpj_basico AND s.cnpj_ordem = e.cnpj_ordem WHERE e.situacao_cadastral = 2 GROUP BY COALESCE(s.quantidade, 0) ORDER BY cnaes_secundarias;
+┌────────────────────────────────────────────────┐
+│┌──────────────────────────────────────────────┐│
+││              Total Time: 0.462s              ││
+│└──────────────────────────────────────────────┘│
+└────────────────────────────────────────────────┘
+┌───────────────────────────┐
+│           QUERY           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│      EXPLAIN_ANALYZE      │
+│    ────────────────────   │
+│                           │
+│           0 rows          │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│          ORDER_BY         │
+│    ────────────────────   │
+│ COALESCE(s.quantidade, 0) │
+│             ASC           │
+│                           │
+│                           │
+│                           │
+│          99 rows          │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│       HASH_GROUP_BY       │
+│    ────────────────────   │
+│         Groups: #0        │
+│                           │
+│        Aggregates:        │
+│        count_star()       │
+│                           │
+│                           │
+│                           │
+│          99 rows          │
+│           0.06s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│  COALESCE(quantidade, 0)  │
+│                           │
+│                           │
+│                           │
+│       1,020,712 rows      │
+│           0.07s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         HASH_JOIN         │
+│    ────────────────────   │
+│      Join Type: RIGHT     │
+│                           │
+│        Conditions:        │
+│ cnpj_basico = cnpj_basico │
+│  cnpj_ordem = cnpj_ordem  ├──────────────┐
+│                           │              │
+│                           │              │
+│                           │              │
+│       1,020,712 rows      │              │
+│           0.60s           │              │
+└─────────────┬─────────────┘              │
+┌─────────────┴─────────────┐┌─────────────┴─────────────┐
+│       HASH_GROUP_BY       ││         TABLE_SCAN        │
+│    ────────────────────   ││    ────────────────────   │
+│          Groups:          ││         Function:         │
+│             #0            ││        READ_PARQUET       │
+│             #1            ││                           │
+│                           ││        Projections:       │
+│        Aggregates:        ││        cnpj_basico        │
+│        count_star()       ││         cnpj_ordem        │
+│                           ││                           │
+│                           ││          Filters:         │
+│                           ││    situacao_cadastral=2   │
+│                           ││                           │
+│           1.21s           ││    Total Files Read: 1    │
+│                           ││                           │
+│                           ││        Filename(s):       │
+│                           ││       dados/parquet       │
+│                           ││/estabelecimento_empresaria│
+│                           ││         l.parquet         │
+│                           ││                           │
+│                           ││                           │
+│                           ││                           │
+│       1,710,733 rows      ││       1,020,712 rows      │
+│          (1.21s)          ││           0.38s           │
+└─────────────┬─────────────┘└───────────────────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│        cnpj_basico        │
+│         cnpj_ordem        │
+│                           │
+│                           │
+│                           │
+│       5,981,358 rows      │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         TABLE_SCAN        │
+│    ────────────────────   │
+│         Function:         │
+│        READ_PARQUET       │
+│                           │
+│        Projections:       │
+│        cnpj_basico        │
+│         cnpj_ordem        │
+│                           │
+│    Total Files Read: 1    │
+│                           │
+│        Filename(s):       │
+│       dados/parquet       │
+│/estabelecimento_cnae_secun│
+│       daria.parquet       │
+│                           │
+│                           │
+│                           │
+│       5,981,358 rows      │
+│           0.45s           │
+└───────────────────────────┘
+
+
+=== C09 Faixa etária dos sócios de estabelecimentos ativos
+┌─────────────────────────────────────┐
+│┌───────────────────────────────────┐│
+││    Query Profiling Information    ││
+│└───────────────────────────────────┘│
+└─────────────────────────────────────┘
+EXPLAIN ANALYZE SELECT s.faixa_etaria, COUNT(DISTINCT s.id) AS socios FROM socio s JOIN faz_parte f ON f.socio_id = s.id JOIN estabelecimento_empresarial e   ON e.cnpj_basico = f.cnpj_basico AND e.cnpj_ordem = f.cnpj_ordem WHERE e.situacao_cadastral = 2 GROUP BY s.faixa_etaria ORDER BY s.faixa_etaria;
+┌────────────────────────────────────────────────┐
+│┌──────────────────────────────────────────────┐│
+││              Total Time: 0.184s              ││
+│└──────────────────────────────────────────────┘│
+└────────────────────────────────────────────────┘
+┌───────────────────────────┐
+│           QUERY           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│      EXPLAIN_ANALYZE      │
+│    ────────────────────   │
+│                           │
+│           0 rows          │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│__internal_decompress_integ│
+│    ral_smallint(#0, 0)    │
+│             #1            │
+│                           │
+│                           │
+│                           │
+│          10 rows          │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│          ORDER_BY         │
+│    ────────────────────   │
+│     s.faixa_etaria ASC    │
+│                           │
+│                           │
+│                           │
+│          10 rows          │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│__internal_compress_integra│
+│     l_utinyint(#0, 0)     │
+│             #1            │
+│                           │
+│                           │
+│                           │
+│          10 rows          │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│__internal_decompress_integ│
+│    ral_smallint(#0, 0)    │
+│             #1            │
+│                           │
+│                           │
+│                           │
+│          10 rows          │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│       HASH_GROUP_BY       │
+│    ────────────────────   │
+│         Groups: #0        │
+│                           │
+│        Aggregates:        │
+│     count(DISTINCT #1)    │
+│                           │
+│                           │
+│                           │
+│          10 rows          │
+│           0.04s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│        faixa_etaria       │
+│             id            │
+│                           │
+│                           │
+│                           │
+│        322,608 rows       │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│             #0            │
+│             #1            │
+│             #2            │
+│             #3            │
+│__internal_compress_integra│
+│     l_utinyint(#4, 0)     │
+│                           │
+│                           │
+│                           │
+│        322,608 rows       │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         HASH_JOIN         │
+│    ────────────────────   │
+│      Join Type: INNER     │
+│                           │
+│        Conditions:        │
+│       socio_id = id       ├───────────────────────────────────────────┐
+│                           │                                           │
+│                           │                                           │
+│                           │                                           │
+│        322,608 rows       │                                           │
+│           0.04s           │                                           │
+└─────────────┬─────────────┘                                           │
+┌─────────────┴─────────────┐                             ┌─────────────┴─────────────┐
+│         HASH_JOIN         │                             │         TABLE_SCAN        │
+│    ────────────────────   │                             │    ────────────────────   │
+│      Join Type: INNER     │                             │         Function:         │
+│                           │                             │        READ_PARQUET       │
+│        Conditions:        │                             │                           │
+│ cnpj_basico = cnpj_basico │                             │        Projections:       │
+│  cnpj_ordem = cnpj_ordem  │                             │             id            │
+│                           │                             │        faixa_etaria       │
+│                           │                             │                           │
+│                           ├──────────────┐              │    Total Files Read: 1    │
+│                           │              │              │                           │
+│           0.31s           │              │              │        Filename(s):       │
+│                           │              │              │dados/parquet/socio.parquet│
+│                           │              │              │                           │
+│                           │              │              │                           │
+│                           │              │              │                           │
+│        322,608 rows       │              │              │        788,875 rows       │
+│          (0.31s)          │              │              │           0.01s           │
+└─────────────┬─────────────┘              │              └───────────────────────────┘
+┌─────────────┴─────────────┐┌─────────────┴─────────────┐
+│         TABLE_SCAN        ││         TABLE_SCAN        │
+│    ────────────────────   ││    ────────────────────   │
+│         Function:         ││         Function:         │
+│        READ_PARQUET       ││        READ_PARQUET       │
+│                           ││                           │
+│        Projections:       ││        Projections:       │
+│          socio_id         ││        cnpj_basico        │
+│        cnpj_basico        ││         cnpj_ordem        │
+│         cnpj_ordem        ││                           │
+│                           ││          Filters:         │
+│      Dynamic Filters:     ││    situacao_cadastral=2   │
+│ optional: socio_id>=1 AND ││                           │
+│ optional: socio_id<=788875││    Total Files Read: 1    │
+│  optional: cnpj_basico>=  ││                           │
+│  '00000951' AND optional: ││        Filename(s):       │
+│   cnpj_basico<='98659113' ││       dados/parquet       │
+│   optional: cnpj_ordem>=  ││/estabelecimento_empresaria│
+│    '0001' AND optional:   ││         l.parquet         │
+│     cnpj_ordem<='0876'    ││                           │
+│                           ││                           │
+│    Total Files Read: 1    ││                           │
+│                           ││                           │
+│        Filename(s):       ││           0.29s           │
+│  dados/parquet/faz_parte  ││                           │
+│          .parquet         ││                           │
+│                           ││                           │
+│                           ││                           │
+│                           ││                           │
+│        995,010 rows       ││       1,020,712 rows      │
+│           0.10s           ││          (0.29s)          │
+└───────────────────────────┘└───────────────────────────┘
+
+
+=== C10 Os 3 municípios com mais ativos em cada UF
+┌─────────────────────────────────────┐
+│┌───────────────────────────────────┐│
+││    Query Profiling Information    ││
+│└───────────────────────────────────┘│
+└─────────────────────────────────────┘
+EXPLAIN ANALYZE SELECT uf, codigo, municipio, ativos, posicao FROM (SELECT e.uf, m.codigo, m.descricao AS municipio, COUNT(*) AS ativos,              ROW_NUMBER() OVER (PARTITION BY e.uf                                 ORDER BY COUNT(*) DESC, m.codigo) AS posicao       FROM estabelecimento_empresarial e       JOIN municipio m ON m.codigo = e.municipio       WHERE e.situacao_cadastral = 2       GROUP BY e.uf, m.codigo, m.descricao) t WHERE posicao <= 3 ORDER BY uf, posicao;
+┌────────────────────────────────────────────────┐
+│┌──────────────────────────────────────────────┐│
+││              Total Time: 0.0738s             ││
+│└──────────────────────────────────────────────┘│
+└────────────────────────────────────────────────┘
+┌───────────────────────────┐
+│           QUERY           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│      EXPLAIN_ANALYZE      │
+│    ────────────────────   │
+│                           │
+│           0 rows          │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│          ORDER_BY         │
+│    ────────────────────   │
+│          t.uf ASC         │
+│       t.posicao ASC       │
+│                           │
+│                           │
+│                           │
+│          80 rows          │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│           FILTER          │
+│    ────────────────────   │
+│       (posicao <= 3)      │
+│                           │
+│                           │
+│                           │
+│          80 rows          │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│             #0            │
+│             #1            │
+│             #2            │
+│             #3            │
+│             #4            │
+│                           │
+│                           │
+│                           │
+│         5,565 rows        │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│           WINDOW          │
+│    ────────────────────   │
+│        Projections:       │
+│     ROW_NUMBER() OVER     │
+│ (PARTITION BY uf ORDER BY │
+│   count_star() DESC NULLS │
+│   LAST, codigo ASC NULLS  │
+│            LAST)          │
+│                           │
+│                           │
+│                           │
+│         5,565 rows        │
+│           0.06s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│       HASH_GROUP_BY       │
+│    ────────────────────   │
+│          Groups:          │
+│             #0            │
+│             #1            │
+│             #2            │
+│                           │
+│        Aggregates:        │
+│        count_star()       │
+│                           │
+│                           │
+│                           │
+│         5,565 rows        │
+│           0.14s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│             uf            │
+│           codigo          │
+│         descricao         │
+│                           │
+│                           │
+│                           │
+│       1,020,712 rows      │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         HASH_JOIN         │
+│    ────────────────────   │
+│      Join Type: INNER     │
+│                           │
+│        Conditions:        │
+│     municipio = codigo    ├──────────────┐
+│                           │              │
+│                           │              │
+│                           │              │
+│       1,020,712 rows      │              │
+│           0.02s           │              │
+└─────────────┬─────────────┘              │
+┌─────────────┴─────────────┐┌─────────────┴─────────────┐
+│         TABLE_SCAN        ││         TABLE_SCAN        │
+│    ────────────────────   ││    ────────────────────   │
+│         Function:         ││         Function:         │
+│        READ_PARQUET       ││        READ_PARQUET       │
+│                           ││                           │
+│        Projections:       ││        Projections:       │
+│             uf            ││           codigo          │
+│         municipio         ││         descricao         │
+│                           ││                           │
+│          Filters:         ││    Total Files Read: 1    │
+│    situacao_cadastral=2   ││                           │
+│                           ││        Filename(s):       │
+│      Dynamic Filters:     ││  dados/parquet/municipio  │
+│ optional: municipio>=1 AND││          .parquet         │
+│  optional: municipio<=9997││                           │
+│                           ││                           │
+│    Total Files Read: 1    ││                           │
+│                           ││                           │
+│        Filename(s):       ││           0.00s           │
+│       dados/parquet       ││                           │
+│/estabelecimento_empresaria││                           │
+│         l.parquet         ││                           │
+│                           ││                           │
+│                           ││                           │
+│                           ││                           │
+│       1,020,712 rows      ││         5,572 rows        │
+│           0.15s           ││          (0.00s)          │
+└───────────────────────────┘└───────────────────────────┘
+
+
+=== C11 Capital social das matrizes ativas, por porte
+┌─────────────────────────────────────┐
+│┌───────────────────────────────────┐│
+││    Query Profiling Information    ││
+│└───────────────────────────────────┘│
+└─────────────────────────────────────┘
+EXPLAIN ANALYZE SELECT porte_empresa,        COUNT(*) AS matrizes,        ROUND(CAST(PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY capital_social)                   AS NUMERIC), 2) AS mediana,        ROUND(AVG(capital_social), 2) AS media FROM estabelecimento_empresarial WHERE identificador_matriz_filial = 1 AND situacao_cadastral = 2 GROUP BY porte_empresa ORDER BY porte_empresa NULLS LAST;
+┌────────────────────────────────────────────────┐
+│┌──────────────────────────────────────────────┐│
+││              Total Time: 0.107s              ││
+│└──────────────────────────────────────────────┘│
+└────────────────────────────────────────────────┘
+┌───────────────────────────┐
+│           QUERY           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│      EXPLAIN_ANALYZE      │
+│    ────────────────────   │
+│                           │
+│           0 rows          │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│__internal_decompress_integ│
+│    ral_smallint(#0, 1)    │
+│             #1            │
+│             #2            │
+│             #3            │
+│                           │
+│                           │
+│                           │
+│           4 rows          │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│          ORDER_BY         │
+│    ────────────────────   │
+│       tcc_cnpj.main       │
+│.estabelecimento_empresaria│
+│    l.porte_empresa ASC    │
+│                           │
+│                           │
+│                           │
+│           4 rows          │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│__internal_compress_integra│
+│     l_utinyint(#0, 1)     │
+│             #1            │
+│             #2            │
+│             #3            │
+│                           │
+│                           │
+│                           │
+│           4 rows          │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│       porte_empresa       │
+│          matrizes         │
+│          mediana          │
+│           media           │
+│                           │
+│                           │
+│                           │
+│           4 rows          │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│__internal_decompress_integ│
+│    ral_smallint(#0, 1)    │
+│             #1            │
+│             #2            │
+│             #3            │
+│                           │
+│                           │
+│                           │
+│           4 rows          │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│   PERFECT_HASH_GROUP_BY   │
+│    ────────────────────   │
+│         Groups: #0        │
+│                           │
+│        Aggregates:        │
+│        count_star()       │
+│     quantile_cont(#1)     │
+│          avg(#2)          │
+│                           │
+│                           │
+│                           │
+│           4 rows          │
+│           0.11s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│       porte_empresa       │
+│       capital_social      │
+│       capital_social      │
+│                           │
+│                           │
+│                           │
+│        981,712 rows       │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│             #0            │
+│__internal_compress_integra│
+│     l_utinyint(#1, 1)     │
+│                           │
+│                           │
+│                           │
+│        981,712 rows       │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         TABLE_SCAN        │
+│    ────────────────────   │
+│         Function:         │
+│        READ_PARQUET       │
+│                           │
+│        Projections:       │
+│       capital_social      │
+│       porte_empresa       │
+│                           │
+│          Filters:         │
+│identificador_matriz_filial│
+│             =1            │
+│    situacao_cadastral=2   │
+│                           │
+│    Total Files Read: 1    │
+│                           │
+│        Filename(s):       │
+│       dados/parquet       │
+│/estabelecimento_empresaria│
+│         l.parquet         │
+│                           │
+│                           │
+│                           │
+│        981,712 rows       │
+│           0.39s           │
+└───────────────────────────┘
+
+
+=== C12 Busca por parte do nome fantasia
+┌─────────────────────────────────────┐
+│┌───────────────────────────────────┐│
+││    Query Profiling Information    ││
+│└───────────────────────────────────┘│
+└─────────────────────────────────────┘
+EXPLAIN ANALYZE SELECT cnpj_basico, cnpj_ordem, nome_fantasia, uf FROM estabelecimento_empresarial WHERE nome_fantasia LIKE '%MODA PRAIA%' AND situacao_cadastral = 2 ORDER BY cnpj_basico, cnpj_ordem LIMIT 20;
+┌────────────────────────────────────────────────┐
+│┌──────────────────────────────────────────────┐│
+││              Total Time: 0.139s              ││
+│└──────────────────────────────────────────────┘│
+└────────────────────────────────────────────────┘
+┌───────────────────────────┐
+│           QUERY           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│      EXPLAIN_ANALYZE      │
+│    ────────────────────   │
+│                           │
+│           0 rows          │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│          ORDER_BY         │
+│    ────────────────────   │
+│       tcc_cnpj.main       │
+│.estabelecimento_empresaria│
+│     l.cnpj_basico ASC     │
+│       tcc_cnpj.main       │
+│.estabelecimento_empresaria│
+│      l.cnpj_ordem ASC     │
+│                           │
+│                           │
+│                           │
+│          20 rows          │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         HASH_JOIN         │
+│    ────────────────────   │
+│      Join Type: SEMI      │
+│                           │
+│        Conditions:        │
+│  file_index = file_index  │
+│     file_row_number =     ├──────────────┐
+│       file_row_number     │              │
+│                           │              │
+│                           │              │
+│                           │              │
+│          20 rows          │              │
+│           0.00s           │              │
+└─────────────┬─────────────┘              │
+┌─────────────┴─────────────┐┌─────────────┴─────────────┐
+│         TABLE_SCAN        ││           TOP_N           │
+│    ────────────────────   ││    ────────────────────   │
+│         Function:         ││          Top: 20          │
+│        READ_PARQUET       ││                           │
+│                           ││         Order By:         │
+│        Projections:       ││       tcc_cnpj.main       │
+│        cnpj_basico        ││.estabelecimento_empresaria│
+│         cnpj_ordem        ││     l.cnpj_basico ASC     │
+│       nome_fantasia       ││       tcc_cnpj.main       │
+│             uf            ││.estabelecimento_empresaria│
+│                           ││      l.cnpj_ordem ASC     │
+│      Dynamic Filters:     ││                           │
+│        file_index=0       ││                           │
+│ optional: file_row_number ││                           │
+│     IN (113810, 409115,   ││                           │
+│   450778, 771283, 935359, ││           0.01s           │
+│  1155328, 1466941, 1590850││                           │
+│    , 1951384, 2279038,    ││                           │
+│  2329735, 2420547, 2450321││                           │
+│    , 2645707, 2667977,    ││                           │
+│  3001125, 3039237, 3373299││                           │
+│  , 3375343, 3383186) AND  ││                           │
+│  optional: file_row_number││                           │
+│   >=113810 AND optional:  ││                           │
+│  file_row_number<=3383186 ││                           │
+│                           ││                           │
+│    Total Files Read: 1    ││                           │
+│                           ││                           │
+│        Filename(s):       ││                           │
+│       dados/parquet       ││                           │
+│/estabelecimento_empresaria││                           │
+│         l.parquet         ││                           │
+│                           ││                           │
+│                           ││                           │
+│                           ││                           │
+│        39,628 rows        ││          20 rows          │
+│           0.16s           ││          (0.01s)          │
+└───────────────────────────┘└─────────────┬─────────────┘
+                             ┌─────────────┴─────────────┐
+                             │         TABLE_SCAN        │
+                             │    ────────────────────   │
+                             │         Function:         │
+                             │        READ_PARQUET       │
+                             │                           │
+                             │        Projections:       │
+                             │        cnpj_basico        │
+                             │         cnpj_ordem        │
+                             │                           │
+                             │          Filters:         │
+                             │ optional: Dynamic Filter  │
+                             │       (cnpj_basico)       │
+                             │  contains(nome_fantasia,  │
+                             │       'MODA PRAIA')       │
+                             │    situacao_cadastral=2   │
+                             │                           │
+                             │    Total Files Read: 1    │
+                             │                           │
+                             │        Filename(s):       │
+                             │       dados/parquet       │
+                             │/estabelecimento_empresaria│
+                             │         l.parquet         │
+                             │                           │
+                             │                           │
+                             │                           │
+                             │          589 rows         │
+                             │           0.70s           │
+                             └───────────────────────────┘
+
+
+=== C13 Ficha de um estabelecimento (todas as colunas)
+┌─────────────────────────────────────┐
+│┌───────────────────────────────────┐│
+││    Query Profiling Information    ││
+│└───────────────────────────────────┘│
+└─────────────────────────────────────┘
+EXPLAIN ANALYZE SELECT * FROM estabelecimento_empresarial WHERE cnpj_basico = '45242914' AND cnpj_ordem = '0001';
+┌────────────────────────────────────────────────┐
+│┌──────────────────────────────────────────────┐│
+││              Total Time: 0.103s              ││
+│└──────────────────────────────────────────────┘│
+└────────────────────────────────────────────────┘
+┌───────────────────────────┐
+│           QUERY           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│      EXPLAIN_ANALYZE      │
+│    ────────────────────   │
+│                           │
+│           0 rows          │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         TABLE_SCAN        │
+│    ────────────────────   │
+│         Function:         │
+│        READ_PARQUET       │
+│                           │
+│        Projections:       │
+│        cnpj_basico        │
+│         cnpj_ordem        │
+│          cnpj_dv          │
+│identificador_matriz_filial│
+│        razao_social       │
+│       nome_fantasia       │
+│     natureza_juridica     │
+│  qualificacao_responsavel │
+│       capital_social      │
+│       porte_empresa       │
+│ente_federativo_responsavel│
+│     situacao_cadastral    │
+│  data_situacao_cadastral  │
+│ motivo_situacao_cadastral │
+│            ...            │
+│             uf            │
+│         municipio         │
+│           ddd_1           │
+│         telefone_1        │
+│           ddd_2           │
+│         telefone_2        │
+│          ddd_fax          │
+│            fax            │
+│     correio_eletronico    │
+│       opcao_simples       │
+│     data_opcao_simples    │
+│   data_exclusao_simples   │
+│         opcao_mei         │
+│       data_opcao_mei      │
+│     data_exclusao_mei     │
+│                           │
+│          Filters:         │
+│   cnpj_basico='45242914'  │
+│     cnpj_ordem='0001'     │
+│                           │
+│    Total Files Read: 1    │
+│                           │
+│        Filename(s):       │
+│       dados/parquet       │
+│/estabelecimento_empresaria│
+│         l.parquet         │
+│                           │
+│                           │
+│                           │
+│           1 row           │
+│           0.41s           │
+└───────────────────────────┘
+
+
+=== C14 Estabelecimentos de uma empresa
+┌─────────────────────────────────────┐
+│┌───────────────────────────────────┐│
+││    Query Profiling Information    ││
+│└───────────────────────────────────┘│
+└─────────────────────────────────────┘
+EXPLAIN ANALYZE SELECT cnpj_ordem, nome_fantasia, uf, municipio, situacao_cadastral FROM estabelecimento_empresarial WHERE cnpj_basico = '45242914' ORDER BY cnpj_ordem;
+┌────────────────────────────────────────────────┐
+│┌──────────────────────────────────────────────┐│
+││              Total Time: 0.0765s             ││
+│└──────────────────────────────────────────────┘│
+└────────────────────────────────────────────────┘
+┌───────────────────────────┐
+│           QUERY           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│      EXPLAIN_ANALYZE      │
+│    ────────────────────   │
+│                           │
+│           0 rows          │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│             #0            │
+│             #1            │
+│             #2            │
+│             #3            │
+│__internal_decompress_integ│
+│    ral_smallint(#4, 1)    │
+│                           │
+│                           │
+│                           │
+│          486 rows         │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│          ORDER_BY         │
+│    ────────────────────   │
+│       tcc_cnpj.main       │
+│.estabelecimento_empresaria│
+│      l.cnpj_ordem ASC     │
+│                           │
+│                           │
+│                           │
+│          486 rows         │
+│           0.01s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│             #0            │
+│             #1            │
+│             #2            │
+│             #3            │
+│__internal_compress_integra│
+│     l_utinyint(#4, 1)     │
+│                           │
+│                           │
+│                           │
+│          486 rows         │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│         cnpj_ordem        │
+│       nome_fantasia       │
+│             uf            │
+│         municipio         │
+│     situacao_cadastral    │
+│                           │
+│                           │
+│                           │
+│          486 rows         │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         TABLE_SCAN        │
+│    ────────────────────   │
+│         Function:         │
+│        READ_PARQUET       │
+│                           │
+│        Projections:       │
+│         cnpj_ordem        │
+│       nome_fantasia       │
+│     situacao_cadastral    │
+│             uf            │
+│         municipio         │
+│                           │
+│          Filters:         │
+│   cnpj_basico='45242914'  │
+│                           │
+│    Total Files Read: 1    │
+│                           │
+│        Filename(s):       │
+│       dados/parquet       │
+│/estabelecimento_empresaria│
+│         l.parquet         │
+│                           │
+│                           │
+│                           │
+│          486 rows         │
+│           0.47s           │
+└───────────────────────────┘
+
+
+=== C15 Sócios por país de origem
+┌─────────────────────────────────────┐
+│┌───────────────────────────────────┐│
+││    Query Profiling Information    ││
+│└───────────────────────────────────┘│
+└─────────────────────────────────────┘
+EXPLAIN ANALYZE SELECT s.pais, p.descricao AS pais_de_origem, COUNT(*) AS socios FROM socio s LEFT JOIN pais p ON p.codigo = s.pais GROUP BY s.pais, p.descricao ORDER BY socios DESC, s.pais;
+┌────────────────────────────────────────────────┐
+│┌──────────────────────────────────────────────┐│
+││              Total Time: 0.0270s             ││
+│└──────────────────────────────────────────────┘│
+└────────────────────────────────────────────────┘
+┌───────────────────────────┐
+│           QUERY           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│      EXPLAIN_ANALYZE      │
+│    ────────────────────   │
+│                           │
+│           0 rows          │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│          ORDER_BY         │
+│    ────────────────────   │
+│     count_star() DESC     │
+│         s.pais ASC        │
+│                           │
+│                           │
+│                           │
+│          62 rows          │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│       HASH_GROUP_BY       │
+│    ────────────────────   │
+│          Groups:          │
+│             #0            │
+│             #1            │
+│                           │
+│        Aggregates:        │
+│        count_star()       │
+│                           │
+│                           │
+│                           │
+│          62 rows          │
+│           0.07s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│            pais           │
+│         descricao         │
+│                           │
+│                           │
+│                           │
+│        788,875 rows       │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         HASH_JOIN         │
+│    ────────────────────   │
+│      Join Type: LEFT      │
+│                           │
+│        Conditions:        │
+│       pais = codigo       ├──────────────┐
+│                           │              │
+│                           │              │
+│                           │              │
+│        788,875 rows       │              │
+│           0.04s           │              │
+└─────────────┬─────────────┘              │
+┌─────────────┴─────────────┐┌─────────────┴─────────────┐
+│         TABLE_SCAN        ││         TABLE_SCAN        │
+│    ────────────────────   ││    ────────────────────   │
+│         Function:         ││         Function:         │
+│        READ_PARQUET       ││        READ_PARQUET       │
+│                           ││                           │
+│     Projections: pais     ││        Projections:       │
+│    Total Files Read: 1    ││           codigo          │
+│                           ││         descricao         │
+│        Filename(s):       ││                           │
+│dados/parquet/socio.parquet││    Total Files Read: 1    │
+│                           ││                           │
+│                           ││        Filename(s):       │
+│                           ││ dados/parquet/pais.parquet│
+│                           ││                           │
+│           0.00s           ││                           │
+│                           ││                           │
+│        788,875 rows       ││          258 rows         │
+│          (0.00s)          ││           0.00s           │
+└───────────────────────────┘└───────────────────────────┘
+
+
+=== C16 Sócios por qualificação
+┌─────────────────────────────────────┐
+│┌───────────────────────────────────┐│
+││    Query Profiling Information    ││
+│└───────────────────────────────────┘│
+└─────────────────────────────────────┘
+EXPLAIN ANALYZE SELECT s.qualificacao_socio, q.descricao AS qualificacao, COUNT(*) AS socios FROM socio s JOIN qualificacao_socio q ON q.codigo = s.qualificacao_socio GROUP BY s.qualificacao_socio, q.descricao ORDER BY socios DESC, s.qualificacao_socio;
+┌────────────────────────────────────────────────┐
+│┌──────────────────────────────────────────────┐│
+││              Total Time: 0.0262s             ││
+│└──────────────────────────────────────────────┘│
+└────────────────────────────────────────────────┘
+┌───────────────────────────┐
+│           QUERY           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│      EXPLAIN_ANALYZE      │
+│    ────────────────────   │
+│                           │
+│           0 rows          │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│__internal_decompress_integ│
+│    ral_smallint(#0, 5)    │
+│             #1            │
+│             #2            │
+│                           │
+│                           │
+│                           │
+│          28 rows          │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│          ORDER_BY         │
+│    ────────────────────   │
+│     count_star() DESC     │
+│  s.qualificacao_socio ASC │
+│                           │
+│                           │
+│                           │
+│          28 rows          │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│__internal_compress_integra│
+│     l_utinyint(#0, 5)     │
+│             #1            │
+│             #2            │
+│                           │
+│                           │
+│                           │
+│          28 rows          │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│__internal_decompress_integ│
+│    ral_smallint(#0, 5)    │
+│             #1            │
+│             #2            │
+│                           │
+│                           │
+│                           │
+│          28 rows          │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│       HASH_GROUP_BY       │
+│    ────────────────────   │
+│          Groups:          │
+│             #0            │
+│             #1            │
+│                           │
+│        Aggregates:        │
+│        count_star()       │
+│                           │
+│                           │
+│                           │
+│          28 rows          │
+│           0.07s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│     qualificacao_socio    │
+│         descricao         │
+│                           │
+│                           │
+│                           │
+│        788,875 rows       │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│__internal_compress_integra│
+│     l_utinyint(#0, 5)     │
+│             #1            │
+│                           │
+│                           │
+│                           │
+│        788,875 rows       │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         HASH_JOIN         │
+│    ────────────────────   │
+│      Join Type: INNER     │
+│                           │
+│        Conditions:        │
+│qualificacao_socio = codigo├──────────────┐
+│                           │              │
+│                           │              │
+│                           │              │
+│        788,875 rows       │              │
+│           0.01s           │              │
+└─────────────┬─────────────┘              │
+┌─────────────┴─────────────┐┌─────────────┴─────────────┐
+│         TABLE_SCAN        ││         TABLE_SCAN        │
+│    ────────────────────   ││    ────────────────────   │
+│         Function:         ││         Function:         │
+│        READ_PARQUET       ││        READ_PARQUET       │
+│                           ││                           │
+│        Projections:       ││        Projections:       │
+│     qualificacao_socio    ││           codigo          │
+│                           ││         descricao         │
+│      Dynamic Filters:     ││                           │
+│         optional:         ││          Filters:         │
+│  qualificacao_socio>=5 AND││  codigo>=5 AND codigo<=78 │
+│          optional:        ││                           │
+│   qualificacao_socio<=78  ││    Total Files Read: 1    │
+│                           ││                           │
+│    Total Files Read: 1    ││        Filename(s):       │
+│                           ││       dados/parquet       │
+│        Filename(s):       ││/qualificacao_socio.parquet│
+│dados/parquet/socio.parquet││                           │
+│                           ││                           │
+│                           ││                           │
+│                           ││                           │
+│        788,875 rows       ││           0.00s           │
+│           0.01s           ││          (0.00s)          │
+└───────────────────────────┘└───────────────────────────┘
+
+
+=== C17 Sócios por país de origem e qualificação
+┌─────────────────────────────────────┐
+│┌───────────────────────────────────┐│
+││    Query Profiling Information    ││
+│└───────────────────────────────────┘│
+└─────────────────────────────────────┘
+EXPLAIN ANALYZE SELECT s.pais, p.descricao AS pais_de_origem,        s.qualificacao_socio, q.descricao AS qualificacao,        COUNT(*) AS socios FROM socio s LEFT JOIN pais p ON p.codigo = s.pais JOIN qualificacao_socio q ON q.codigo = s.qualificacao_socio GROUP BY s.pais, p.descricao, s.qualificacao_socio, q.descricao ORDER BY s.pais, s.qualificacao_socio;
+┌────────────────────────────────────────────────┐
+│┌──────────────────────────────────────────────┐│
+││              Total Time: 0.0405s             ││
+│└──────────────────────────────────────────────┘│
+└────────────────────────────────────────────────┘
+┌───────────────────────────┐
+│           QUERY           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│      EXPLAIN_ANALYZE      │
+│    ────────────────────   │
+│                           │
+│           0 rows          │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│             #0            │
+│             #1            │
+│__internal_decompress_integ│
+│    ral_smallint(#2, 5)    │
+│             #3            │
+│             #4            │
+│                           │
+│                           │
+│                           │
+│          150 rows         │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│          ORDER_BY         │
+│    ────────────────────   │
+│         s.pais ASC        │
+│  s.qualificacao_socio ASC │
+│                           │
+│                           │
+│                           │
+│          150 rows         │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│             #0            │
+│             #1            │
+│__internal_compress_integra│
+│     l_utinyint(#2, 5)     │
+│             #3            │
+│             #4            │
+│                           │
+│                           │
+│                           │
+│          150 rows         │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│             #0            │
+│             #1            │
+│__internal_decompress_integ│
+│    ral_smallint(#2, 5)    │
+│             #3            │
+│             #4            │
+│                           │
+│                           │
+│                           │
+│          150 rows         │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│       HASH_GROUP_BY       │
+│    ────────────────────   │
+│          Groups:          │
+│             #0            │
+│             #1            │
+│             #2            │
+│             #3            │
+│                           │
+│        Aggregates:        │
+│        count_star()       │
+│                           │
+│                           │
+│                           │
+│          150 rows         │
+│           0.10s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│            pais           │
+│         descricao         │
+│     qualificacao_socio    │
+│         descricao         │
+│                           │
+│                           │
+│                           │
+│        788,875 rows       │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│__internal_compress_integra│
+│     l_utinyint(#0, 5)     │
+│             #1            │
+│             #2            │
+│             #3            │
+│                           │
+│                           │
+│                           │
+│        788,875 rows       │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         HASH_JOIN         │
+│    ────────────────────   │
+│      Join Type: INNER     │
+│                           │
+│        Conditions:        │
+│qualificacao_socio = codigo├───────────────────────────────────────────┐
+│                           │                                           │
+│                           │                                           │
+│                           │                                           │
+│        788,875 rows       │                                           │
+│           0.01s           │                                           │
+└─────────────┬─────────────┘                                           │
+┌─────────────┴─────────────┐                             ┌─────────────┴─────────────┐
+│         HASH_JOIN         │                             │         TABLE_SCAN        │
+│    ────────────────────   │                             │    ────────────────────   │
+│      Join Type: LEFT      │                             │         Function:         │
+│                           │                             │        READ_PARQUET       │
+│        Conditions:        │                             │                           │
+│       pais = codigo       │                             │        Projections:       │
+│                           │                             │           codigo          │
+│                           │                             │         descricao         │
+│                           │                             │                           │
+│                           │                             │          Filters:         │
+│           0.04s           │                             │  codigo>=5 AND codigo<=78 │
+│                           ├──────────────┐              │                           │
+│                           │              │              │    Total Files Read: 1    │
+│                           │              │              │                           │
+│                           │              │              │        Filename(s):       │
+│                           │              │              │       dados/parquet       │
+│                           │              │              │/qualificacao_socio.parquet│
+│                           │              │              │                           │
+│                           │              │              │                           │
+│                           │              │              │                           │
+│        788,875 rows       │              │              │          67 rows          │
+│          (0.04s)          │              │              │           0.00s           │
+└─────────────┬─────────────┘              │              └───────────────────────────┘
+┌─────────────┴─────────────┐┌─────────────┴─────────────┐
+│         TABLE_SCAN        ││         TABLE_SCAN        │
+│    ────────────────────   ││    ────────────────────   │
+│         Function:         ││         Function:         │
+│        READ_PARQUET       ││        READ_PARQUET       │
+│                           ││                           │
+│        Projections:       ││        Projections:       │
+│     qualificacao_socio    ││           codigo          │
+│            pais           ││         descricao         │
+│                           ││                           │
+│      Dynamic Filters:     ││    Total Files Read: 1    │
+│         optional:         ││                           │
+│  qualificacao_socio>=5 AND││        Filename(s):       │
+│          optional:        ││ dados/parquet/pais.parquet│
+│   qualificacao_socio<=78  ││                           │
+│                           ││                           │
+│    Total Files Read: 1    ││                           │
+│                           ││                           │
+│        Filename(s):       ││           0.00s           │
+│dados/parquet/socio.parquet││                           │
+│                           ││                           │
+│                           ││                           │
+│                           ││                           │
+│        788,875 rows       ││          258 rows         │
+│           0.01s           ││          (0.00s)          │
+└───────────────────────────┘└───────────────────────────┘
+
+
+=== C18 Sócios por número de empresas
+┌─────────────────────────────────────┐
+│┌───────────────────────────────────┐│
+││    Query Profiling Information    ││
+│└───────────────────────────────────┘│
+└─────────────────────────────────────┘
+EXPLAIN ANALYZE SELECT empresas, COUNT(*) AS socios FROM (SELECT s.nome_socio, s.cnpj_cpf_socio,              COUNT(DISTINCT f.cnpj_basico) AS empresas       FROM socio s       JOIN faz_parte f ON f.socio_id = s.id       GROUP BY s.nome_socio, s.cnpj_cpf_socio) t GROUP BY empresas ORDER BY empresas;
+┌────────────────────────────────────────────────┐
+│┌──────────────────────────────────────────────┐│
+││              Total Time: 0.290s              ││
+│└──────────────────────────────────────────────┘│
+└────────────────────────────────────────────────┘
+┌───────────────────────────┐
+│           QUERY           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│      EXPLAIN_ANALYZE      │
+│    ────────────────────   │
+│                           │
+│           0 rows          │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│          ORDER_BY         │
+│    ────────────────────   │
+│       t.empresas ASC      │
+│                           │
+│                           │
+│                           │
+│          43 rows          │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│       HASH_GROUP_BY       │
+│    ────────────────────   │
+│         Groups: #0        │
+│                           │
+│        Aggregates:        │
+│        count_star()       │
+│                           │
+│                           │
+│                           │
+│          43 rows          │
+│           0.04s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│          empresas         │
+│                           │
+│                           │
+│                           │
+│        685,639 rows       │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│          empresas         │
+│                           │
+│                           │
+│                           │
+│        685,639 rows       │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│       HASH_GROUP_BY       │
+│    ────────────────────   │
+│          Groups:          │
+│             #0            │
+│             #1            │
+│                           │
+│        Aggregates:        │
+│     count(DISTINCT #2)    │
+│                           │
+│                           │
+│                           │
+│        685,639 rows       │
+│           0.57s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│         nome_socio        │
+│       cnpj_cpf_socio      │
+│        cnpj_basico        │
+│                           │
+│                           │
+│                           │
+│        995,013 rows       │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         HASH_JOIN         │
+│    ────────────────────   │
+│      Join Type: INNER     │
+│                           │
+│        Conditions:        │
+│       id = socio_id       ├──────────────┐
+│                           │              │
+│                           │              │
+│                           │              │
+│        995,013 rows       │              │
+│           0.21s           │              │
+└─────────────┬─────────────┘              │
+┌─────────────┴─────────────┐┌─────────────┴─────────────┐
+│         TABLE_SCAN        ││         TABLE_SCAN        │
+│    ────────────────────   ││    ────────────────────   │
+│         Function:         ││         Function:         │
+│        READ_PARQUET       ││        READ_PARQUET       │
+│                           ││                           │
+│        Projections:       ││        Projections:       │
+│             id            ││          socio_id         │
+│         nome_socio        ││        cnpj_basico        │
+│       cnpj_cpf_socio      ││                           │
+│                           ││    Total Files Read: 1    │
+│      Dynamic Filters:     ││                           │
+│    optional: id>=1 AND    ││        Filename(s):       │
+│    optional: id<=788875   ││  dados/parquet/faz_parte  │
+│                           ││          .parquet         │
+│    Total Files Read: 1    ││                           │
+│                           ││                           │
+│        Filename(s):       ││                           │
+│dados/parquet/socio.parquet││                           │
+│                           ││           0.08s           │
+│                           ││                           │
+│                           ││                           │
+│        788,875 rows       ││        995,013 rows       │
+│           0.17s           ││          (0.08s)          │
+└───────────────────────────┘└───────────────────────────┘
+
+
+=== C19 Estabelecimentos com uma atividade econômica de interesse
+┌─────────────────────────────────────┐
+│┌───────────────────────────────────┐│
+││    Query Profiling Information    ││
+│└───────────────────────────────────┘│
+└─────────────────────────────────────┘
+EXPLAIN ANALYZE SELECT e.cnpj_basico, e.cnpj_ordem, e.cnpj_dv, e.razao_social, e.nome_fantasia,        e.situacao_cadastral, e.uf, e.municipio FROM estabelecimento_empresarial e JOIN estabelecimento_cnae_secundaria c   ON c.cnpj_basico = e.cnpj_basico AND c.cnpj_ordem = e.cnpj_ordem WHERE c.codigo_cnae = 1411801;
+┌────────────────────────────────────────────────┐
+│┌──────────────────────────────────────────────┐│
+││              Total Time: 0.296s              ││
+│└──────────────────────────────────────────────┘│
+└────────────────────────────────────────────────┘
+┌───────────────────────────┐
+│           QUERY           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│      EXPLAIN_ANALYZE      │
+│    ────────────────────   │
+│                           │
+│           0 rows          │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│        cnpj_basico        │
+│         cnpj_ordem        │
+│          cnpj_dv          │
+│        razao_social       │
+│       nome_fantasia       │
+│     situacao_cadastral    │
+│             uf            │
+│         municipio         │
+│                           │
+│                           │
+│                           │
+│        23,805 rows        │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         HASH_JOIN         │
+│    ────────────────────   │
+│      Join Type: INNER     │
+│                           │
+│        Conditions:        │
+│ cnpj_basico = cnpj_basico │
+│  cnpj_ordem = cnpj_ordem  ├──────────────┐
+│                           │              │
+│                           │              │
+│                           │              │
+│        23,805 rows        │              │
+│           0.31s           │              │
+└─────────────┬─────────────┘              │
+┌─────────────┴─────────────┐┌─────────────┴─────────────┐
+│         TABLE_SCAN        ││         TABLE_SCAN        │
+│    ────────────────────   ││    ────────────────────   │
+│         Function:         ││         Function:         │
+│        READ_PARQUET       ││        READ_PARQUET       │
+│                           ││                           │
+│        Projections:       ││        Projections:       │
+│        cnpj_basico        ││        cnpj_basico        │
+│         cnpj_ordem        ││         cnpj_ordem        │
+│          cnpj_dv          ││                           │
+│        razao_social       ││          Filters:         │
+│       nome_fantasia       ││    codigo_cnae=1411801    │
+│     situacao_cadastral    ││                           │
+│             uf            ││    Total Files Read: 1    │
+│         municipio         ││                           │
+│                           ││        Filename(s):       │
+│      Dynamic Filters:     ││       dados/parquet       │
+│  optional: cnpj_basico>=  ││/estabelecimento_cnae_secun│
+│  '00025180' AND optional: ││       daria.parquet       │
+│   cnpj_basico<='97552609' ││                           │
+│   optional: cnpj_ordem>=  ││                           │
+│    '0001' AND optional:   ││                           │
+│     cnpj_ordem<='0222'    ││                           │
+│                           ││           0.34s           │
+│    Total Files Read: 1    ││                           │
+│                           ││                           │
+│        Filename(s):       ││                           │
+│       dados/parquet       ││                           │
+│/estabelecimento_empresaria││                           │
+│         l.parquet         ││                           │
+│                           ││                           │
+│                           ││                           │
+│                           ││                           │
+│       3,710,102 rows      ││        23,805 rows        │
+│           1.40s           ││          (0.34s)          │
+└───────────────────────────┘└───────────────────────────┘
+
+
+=== C20 Estabelecimentos por atividade econômica e natureza jurídica
+┌─────────────────────────────────────┐
+│┌───────────────────────────────────┐│
+││    Query Profiling Information    ││
+│└───────────────────────────────────┘│
+└─────────────────────────────────────┘
+EXPLAIN ANALYZE SELECT e.cnpj_basico, e.cnpj_ordem, e.cnpj_dv, e.razao_social, e.nome_fantasia,        e.situacao_cadastral, e.uf, e.municipio FROM estabelecimento_empresarial e JOIN estabelecimento_cnae_secundaria c   ON c.cnpj_basico = e.cnpj_basico AND c.cnpj_ordem = e.cnpj_ordem WHERE c.codigo_cnae = 1411801   AND e.natureza_juridica = 2062;
+┌────────────────────────────────────────────────┐
+│┌──────────────────────────────────────────────┐│
+││              Total Time: 0.246s              ││
+│└──────────────────────────────────────────────┘│
+└────────────────────────────────────────────────┘
+┌───────────────────────────┐
+│           QUERY           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│      EXPLAIN_ANALYZE      │
+│    ────────────────────   │
+│                           │
+│           0 rows          │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│        cnpj_basico        │
+│         cnpj_ordem        │
+│          cnpj_dv          │
+│        razao_social       │
+│       nome_fantasia       │
+│     situacao_cadastral    │
+│             uf            │
+│         municipio         │
+│                           │
+│                           │
+│                           │
+│         8,419 rows        │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         HASH_JOIN         │
+│    ────────────────────   │
+│      Join Type: INNER     │
+│                           │
+│        Conditions:        │
+│ cnpj_basico = cnpj_basico │
+│  cnpj_ordem = cnpj_ordem  ├──────────────┐
+│                           │              │
+│                           │              │
+│                           │              │
+│         8,419 rows        │              │
+│           0.16s           │              │
+└─────────────┬─────────────┘              │
+┌─────────────┴─────────────┐┌─────────────┴─────────────┐
+│         TABLE_SCAN        ││         TABLE_SCAN        │
+│    ────────────────────   ││    ────────────────────   │
+│         Function:         ││         Function:         │
+│        READ_PARQUET       ││        READ_PARQUET       │
+│                           ││                           │
+│        Projections:       ││        Projections:       │
+│        cnpj_basico        ││        cnpj_basico        │
+│         cnpj_ordem        ││         cnpj_ordem        │
+│          cnpj_dv          ││                           │
+│        razao_social       ││          Filters:         │
+│       nome_fantasia       ││    codigo_cnae=1411801    │
+│     situacao_cadastral    ││                           │
+│             uf            ││    Total Files Read: 1    │
+│         municipio         ││                           │
+│                           ││        Filename(s):       │
+│          Filters:         ││       dados/parquet       │
+│   natureza_juridica=2062  ││/estabelecimento_cnae_secun│
+│                           ││       daria.parquet       │
+│      Dynamic Filters:     ││                           │
+│  optional: cnpj_basico>=  ││                           │
+│  '00025180' AND optional: ││                           │
+│   cnpj_basico<='97552609' ││                           │
+│   optional: cnpj_ordem>=  ││           0.36s           │
+│    '0001' AND optional:   ││                           │
+│     cnpj_ordem<='0222'    ││                           │
+│                           ││                           │
+│    Total Files Read: 1    ││                           │
+│                           ││                           │
+│        Filename(s):       ││                           │
+│       dados/parquet       ││                           │
+│/estabelecimento_empresaria││                           │
+│         l.parquet         ││                           │
+│                           ││                           │
+│                           ││                           │
+│                           ││                           │
+│        725,274 rows       ││        23,805 rows        │
+│           1.19s           ││          (0.36s)          │
+└───────────────────────────┘└───────────────────────────┘
+
+
+=== C21 Estabelecimentos por atividade econômica e município
+┌─────────────────────────────────────┐
+│┌───────────────────────────────────┐│
+││    Query Profiling Information    ││
+│└───────────────────────────────────┘│
+└─────────────────────────────────────┘
+EXPLAIN ANALYZE SELECT e.cnpj_basico, e.cnpj_ordem, e.cnpj_dv, e.razao_social, e.nome_fantasia,        e.situacao_cadastral, e.uf, e.municipio FROM estabelecimento_empresarial e JOIN estabelecimento_cnae_secundaria c   ON c.cnpj_basico = e.cnpj_basico AND c.cnpj_ordem = e.cnpj_ordem WHERE c.codigo_cnae = 1411801   AND e.municipio = 7107;
+┌────────────────────────────────────────────────┐
+│┌──────────────────────────────────────────────┐│
+││              Total Time: 0.237s              ││
+│└──────────────────────────────────────────────┘│
+└────────────────────────────────────────────────┘
+┌───────────────────────────┐
+│           QUERY           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│      EXPLAIN_ANALYZE      │
+│    ────────────────────   │
+│                           │
+│           0 rows          │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│        cnpj_basico        │
+│         cnpj_ordem        │
+│          cnpj_dv          │
+│        razao_social       │
+│       nome_fantasia       │
+│     situacao_cadastral    │
+│             uf            │
+│         municipio         │
+│                           │
+│                           │
+│                           │
+│         2,289 rows        │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         HASH_JOIN         │
+│    ────────────────────   │
+│      Join Type: INNER     │
+│                           │
+│        Conditions:        │
+│ cnpj_basico = cnpj_basico │
+│  cnpj_ordem = cnpj_ordem  ├──────────────┐
+│                           │              │
+│                           │              │
+│                           │              │
+│         2,289 rows        │              │
+│           0.12s           │              │
+└─────────────┬─────────────┘              │
+┌─────────────┴─────────────┐┌─────────────┴─────────────┐
+│         TABLE_SCAN        ││         TABLE_SCAN        │
+│    ────────────────────   ││    ────────────────────   │
+│         Function:         ││         Function:         │
+│        READ_PARQUET       ││        READ_PARQUET       │
+│                           ││                           │
+│        Projections:       ││        Projections:       │
+│        cnpj_basico        ││        cnpj_basico        │
+│         cnpj_ordem        ││         cnpj_ordem        │
+│          cnpj_dv          ││                           │
+│        razao_social       ││          Filters:         │
+│       nome_fantasia       ││    codigo_cnae=1411801    │
+│     situacao_cadastral    ││                           │
+│             uf            ││    Total Files Read: 1    │
+│         municipio         ││                           │
+│                           ││        Filename(s):       │
+│          Filters:         ││       dados/parquet       │
+│       municipio=7107      ││/estabelecimento_cnae_secun│
+│                           ││       daria.parquet       │
+│      Dynamic Filters:     ││                           │
+│  optional: cnpj_basico>=  ││                           │
+│  '00025180' AND optional: ││                           │
+│   cnpj_basico<='97552609' ││                           │
+│   optional: cnpj_ordem>=  ││           0.35s           │
+│    '0001' AND optional:   ││                           │
+│     cnpj_ordem<='0222'    ││                           │
+│                           ││                           │
+│    Total Files Read: 1    ││                           │
+│                           ││                           │
+│        Filename(s):       ││                           │
+│       dados/parquet       ││                           │
+│/estabelecimento_empresaria││                           │
+│         l.parquet         ││                           │
+│                           ││                           │
+│                           ││                           │
+│                           ││                           │
+│        286,301 rows       ││        23,805 rows        │
+│           1.12s           ││          (0.35s)          │
+└───────────────────────────┘└───────────────────────────┘
+
+
+=== C22 Estabelecimentos por natureza jurídica e município
+┌─────────────────────────────────────┐
+│┌───────────────────────────────────┐│
+││    Query Profiling Information    ││
+│└───────────────────────────────────┘│
+└─────────────────────────────────────┘
+EXPLAIN ANALYZE SELECT e.cnpj_basico, e.cnpj_ordem, e.cnpj_dv, e.razao_social, e.nome_fantasia,        e.situacao_cadastral, e.uf, e.municipio FROM estabelecimento_empresarial e WHERE e.natureza_juridica = 2062   AND e.municipio = 7107;
+┌────────────────────────────────────────────────┐
+│┌──────────────────────────────────────────────┐│
+││              Total Time: 0.167s              ││
+│└──────────────────────────────────────────────┘│
+└────────────────────────────────────────────────┘
+┌───────────────────────────┐
+│           QUERY           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│      EXPLAIN_ANALYZE      │
+│    ────────────────────   │
+│                           │
+│           0 rows          │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         TABLE_SCAN        │
+│    ────────────────────   │
+│         Function:         │
+│        READ_PARQUET       │
+│                           │
+│        Projections:       │
+│        cnpj_basico        │
+│         cnpj_ordem        │
+│          cnpj_dv          │
+│        razao_social       │
+│       nome_fantasia       │
+│     situacao_cadastral    │
+│             uf            │
+│         municipio         │
+│                           │
+│          Filters:         │
+│   natureza_juridica=2062  │
+│       municipio=7107      │
+│                           │
+│    Total Files Read: 1    │
+│                           │
+│        Filename(s):       │
+│       dados/parquet       │
+│/estabelecimento_empresaria│
+│         l.parquet         │
+│                           │
+│                           │
+│                           │
+│        82,842 rows        │
+│           1.18s           │
+└───────────────────────────┘
+
+
+=== C23 Estabelecimentos com sócio de um país de origem de interesse
+┌─────────────────────────────────────┐
+│┌───────────────────────────────────┐│
+││    Query Profiling Information    ││
+│└───────────────────────────────────┘│
+└─────────────────────────────────────┘
+EXPLAIN ANALYZE SELECT e.cnpj_basico, e.cnpj_ordem, e.cnpj_dv, e.razao_social, e.nome_fantasia,        e.situacao_cadastral, e.uf, e.municipio FROM estabelecimento_empresarial e WHERE EXISTS (SELECT 1               FROM faz_parte f               JOIN socio s ON s.id = f.socio_id               WHERE f.cnpj_basico = e.cnpj_basico                 AND f.cnpj_ordem = e.cnpj_ordem                 AND s.pais = 386);
+┌────────────────────────────────────────────────┐
+│┌──────────────────────────────────────────────┐│
+││              Total Time: 0.530s              ││
+│└──────────────────────────────────────────────┘│
+└────────────────────────────────────────────────┘
+┌───────────────────────────┐
+│           QUERY           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│      EXPLAIN_ANALYZE      │
+│    ────────────────────   │
+│                           │
+│           0 rows          │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│      LEFT_DELIM_JOIN      │
+│    ────────────────────   │
+│      Join Type: SEMI      │
+│                           │
+│        Conditions:        │
+│ cnpj_ordem IS NOT DISTINCT│
+│       FROM cnpj_ordem     │
+│     cnpj_basico IS NOT    │
+│  DISTINCT FROM cnpj_basico├──────────────┬───────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│                           │              │                                                                                                                   │
+│       Delim Index: 1      │              │                                                                                                                   │
+│                           │              │                                                                                                                   │
+│                           │              │                                                                                                                   │
+│                           │              │                                                                                                                   │
+│           0 rows          │              │                                                                                                                   │
+│           1.49s           │              │                                                                                                                   │
+└─────────────┬─────────────┘              │                                                                                                                   │
+┌─────────────┴─────────────┐┌─────────────┴─────────────┐                                                                                       ┌─────────────┴─────────────┐
+│         TABLE_SCAN        ││         HASH_JOIN         │                                                                                       │       HASH_GROUP_BY       │
+│    ────────────────────   ││    ────────────────────   │                                                                                       │    ────────────────────   │
+│         Function:         ││      Join Type: SEMI      │                                                                                       │          Groups:          │
+│        READ_PARQUET       ││                           │                                                                                       │             #1            │
+│                           ││        Conditions:        │                                                                                       │             #0            │
+│        Projections:       ││ cnpj_ordem IS NOT DISTINCT│                                                                                       │                           │
+│        cnpj_basico        ││       FROM cnpj_ordem     │                                                                                       │                           │
+│         cnpj_ordem        ││     cnpj_basico IS NOT    │                                                                                       │                           │
+│          cnpj_dv          ││  DISTINCT FROM cnpj_basico│                                                                                       │                           │
+│        razao_social       ││                           │                                                                                       │           0.74s           │
+│       nome_fantasia       ││                           │                                                                                       │                           │
+│     situacao_cadastral    ││                           │                                                                                       │                           │
+│             uf            ││                           │                                                                                       │                           │
+│         municipio         ││           0.17s           ├──────────────┐                                                                        │                           │
+│                           ││                           │              │                                                                        │                           │
+│    Total Files Read: 1    ││                           │              │                                                                        │                           │
+│                           ││                           │              │                                                                        │                           │
+│        Filename(s):       ││                           │              │                                                                        │                           │
+│       dados/parquet       ││                           │              │                                                                        │                           │
+│/estabelecimento_empresaria││                           │              │                                                                        │                           │
+│         l.parquet         ││                           │              │                                                                        │                           │
+│                           ││                           │              │                                                                        │                           │
+│                           ││                           │              │                                                                        │                           │
+│                           ││                           │              │                                                                        │                           │
+│       3,712,955 rows      ││          315 rows         │              │                                                                        │       3,712,955 rows      │
+│           1.29s           ││          (0.17s)          │              │                                                                        │          (0.74s)          │
+└───────────────────────────┘└─────────────┬─────────────┘              │                                                                        └───────────────────────────┘
+                             ┌─────────────┴─────────────┐┌─────────────┴─────────────┐
+                             │      COLUMN_DATA_SCAN     ││         PROJECTION        │
+                             │                           ││    ────────────────────   │
+                             │                           ││         cnpj_ordem        │
+                             │           0.01s           ││        cnpj_basico        │
+                             │                           ││                           │
+                             │                           ││                           │
+                             │                           ││                           │
+                             │       3,712,955 rows      ││          406 rows         │
+                             │          (0.01s)          ││           0.00s           │
+                             └───────────────────────────┘└─────────────┬─────────────┘
+                                                          ┌─────────────┴─────────────┐
+                                                          │         HASH_JOIN         │
+                                                          │    ────────────────────   │
+                                                          │      Join Type: INNER     │
+                                                          │                           │
+                                                          │        Conditions:        │
+                                                          │ cnpj_basico = cnpj_basico │
+                                                          │  cnpj_ordem = cnpj_ordem  ├──────────────┐
+                                                          │                           │              │
+                                                          │                           │              │
+                                                          │                           │              │
+                                                          │          406 rows         │              │
+                                                          │           0.17s           │              │
+                                                          └─────────────┬─────────────┘              │
+                                                          ┌─────────────┴─────────────┐┌─────────────┴─────────────┐
+                                                          │         DELIM_SCAN        ││         HASH_JOIN         │
+                                                          │    ────────────────────   ││    ────────────────────   │
+                                                          │       Delim Index: 1      ││      Join Type: INNER     │
+                                                          │                           ││                           │
+                                                          │                           ││        Conditions:        │
+                                                          │                           ││       socio_id = id       ├──────────────┐
+                                                          │                           ││                           │              │
+                                                          │           0.00s           ││                           │              │
+                                                          │                           ││                           │              │
+                                                          │           0 rows          ││          406 rows         │              │
+                                                          │          (0.00s)          ││           0.01s           │              │
+                                                          └───────────────────────────┘└─────────────┬─────────────┘              │
+                                                                                       ┌─────────────┴─────────────┐┌─────────────┴─────────────┐
+                                                                                       │         TABLE_SCAN        ││         TABLE_SCAN        │
+                                                                                       │    ────────────────────   ││    ────────────────────   │
+                                                                                       │         Function:         ││         Function:         │
+                                                                                       │        READ_PARQUET       ││        READ_PARQUET       │
+                                                                                       │                           ││                           │
+                                                                                       │        Projections:       ││      Projections: id      │
+                                                                                       │          socio_id         ││     Filters: pais=386     │
+                                                                                       │        cnpj_basico        ││    Total Files Read: 1    │
+                                                                                       │         cnpj_ordem        ││                           │
+                                                                                       │                           ││        Filename(s):       │
+                                                                                       │      Dynamic Filters:     ││dados/parquet/socio.parquet│
+                                                                                       │  optional: socio_id>=5194 ││                           │
+                                                                                       │   AND optional: socio_id< ││                           │
+                                                                                       │          =786062          ││                           │
+                                                                                       │                           ││                           │
+                                                                                       │    Total Files Read: 1    ││           0.01s           │
+                                                                                       │                           ││                           │
+                                                                                       │        Filename(s):       ││                           │
+                                                                                       │  dados/parquet/faz_parte  ││                           │
+                                                                                       │          .parquet         ││                           │
+                                                                                       │                           ││                           │
+                                                                                       │                           ││                           │
+                                                                                       │                           ││                           │
+                                                                                       │        990,180 rows       ││          108 rows         │
+                                                                                       │           0.08s           ││          (0.01s)          │
+                                                                                       └───────────────────────────┘└───────────────────────────┘
+
+
+=== C24 Estabelecimentos sem sócios
+┌─────────────────────────────────────┐
+│┌───────────────────────────────────┐│
+││    Query Profiling Information    ││
+│└───────────────────────────────────┘│
+└─────────────────────────────────────┘
+EXPLAIN ANALYZE SELECT e.cnpj_basico, e.cnpj_ordem, e.cnpj_dv, e.razao_social, e.nome_fantasia,        e.situacao_cadastral, e.uf, e.municipio FROM estabelecimento_empresarial e WHERE NOT EXISTS (SELECT 1                   FROM faz_parte f                   WHERE f.cnpj_basico = e.cnpj_basico                     AND f.cnpj_ordem = e.cnpj_ordem);
+┌────────────────────────────────────────────────┐
+│┌──────────────────────────────────────────────┐│
+││              Total Time: 0.309s              ││
+│└──────────────────────────────────────────────┘│
+└────────────────────────────────────────────────┘
+┌───────────────────────────┐
+│           QUERY           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│      EXPLAIN_ANALYZE      │
+│    ────────────────────   │
+│                           │
+│           0 rows          │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         HASH_JOIN         │
+│    ────────────────────   │
+│      Join Type: ANTI      │
+│                           │
+│        Conditions:        │
+│ cnpj_ordem IS NOT DISTINCT│
+│       FROM cnpj_ordem     │
+│     cnpj_basico IS NOT    ├──────────────┐
+│  DISTINCT FROM cnpj_basico│              │
+│                           │              │
+│                           │              │
+│                           │              │
+│       3,136,393 rows      │              │
+│           0.49s           │              │
+└─────────────┬─────────────┘              │
+┌─────────────┴─────────────┐┌─────────────┴─────────────┐
+│         TABLE_SCAN        ││         PROJECTION        │
+│    ────────────────────   ││    ────────────────────   │
+│         Function:         ││         cnpj_ordem        │
+│        READ_PARQUET       ││        cnpj_basico        │
+│                           ││                           │
+│        Projections:       ││                           │
+│        cnpj_basico        ││                           │
+│         cnpj_ordem        ││                           │
+│          cnpj_dv          ││           0.00s           │
+│        razao_social       ││                           │
+│       nome_fantasia       ││                           │
+│     situacao_cadastral    ││                           │
+│             uf            ││                           │
+│         municipio         ││                           │
+│                           ││                           │
+│    Total Files Read: 1    ││                           │
+│                           ││                           │
+│        Filename(s):       ││                           │
+│       dados/parquet       ││                           │
+│/estabelecimento_empresaria││                           │
+│         l.parquet         ││                           │
+│                           ││                           │
+│                           ││                           │
+│                           ││                           │
+│       3,712,955 rows      ││        995,013 rows       │
+│           1.28s           ││          (0.00s)          │
+└───────────────────────────┘└─────────────┬─────────────┘
+                             ┌─────────────┴─────────────┐
+                             │         TABLE_SCAN        │
+                             │    ────────────────────   │
+                             │         Function:         │
+                             │        READ_PARQUET       │
+                             │                           │
+                             │        Projections:       │
+                             │        cnpj_basico        │
+                             │         cnpj_ordem        │
+                             │                           │
+                             │    Total Files Read: 1    │
+                             │                           │
+                             │        Filename(s):       │
+                             │  dados/parquet/faz_parte  │
+                             │          .parquet         │
+                             │                           │
+                             │                           │
+                             │                           │
+                             │        995,013 rows       │
+                             │           0.07s           │
+                             └───────────────────────────┘
+
+
+=== C25 Estabelecimentos ligados a um sócio de nome dado
+┌─────────────────────────────────────┐
+│┌───────────────────────────────────┐│
+││    Query Profiling Information    ││
+│└───────────────────────────────────┘│
+└─────────────────────────────────────┘
+EXPLAIN ANALYZE SELECT e.cnpj_basico, e.cnpj_ordem, e.cnpj_dv, e.razao_social, e.nome_fantasia,        e.situacao_cadastral, e.uf, e.municipio FROM estabelecimento_empresarial e WHERE EXISTS (SELECT 1               FROM faz_parte f               JOIN socio s ON s.id = f.socio_id               WHERE f.cnpj_basico = e.cnpj_basico                 AND f.cnpj_ordem = e.cnpj_ordem                 AND s.nome_socio = 'AZZAS 2154 S.A');
+┌────────────────────────────────────────────────┐
+│┌──────────────────────────────────────────────┐│
+││              Total Time: 0.540s              ││
+│└──────────────────────────────────────────────┘│
+└────────────────────────────────────────────────┘
+┌───────────────────────────┐
+│           QUERY           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│      EXPLAIN_ANALYZE      │
+│    ────────────────────   │
+│                           │
+│           0 rows          │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│      LEFT_DELIM_JOIN      │
+│    ────────────────────   │
+│      Join Type: SEMI      │
+│                           │
+│        Conditions:        │
+│ cnpj_ordem IS NOT DISTINCT│
+│       FROM cnpj_ordem     │
+│     cnpj_basico IS NOT    │
+│  DISTINCT FROM cnpj_basico├──────────────┬───────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│                           │              │                                                                                                                   │
+│       Delim Index: 1      │              │                                                                                                                   │
+│                           │              │                                                                                                                   │
+│                           │              │                                                                                                                   │
+│                           │              │                                                                                                                   │
+│           0 rows          │              │                                                                                                                   │
+│           1.49s           │              │                                                                                                                   │
+└─────────────┬─────────────┘              │                                                                                                                   │
+┌─────────────┴─────────────┐┌─────────────┴─────────────┐                                                                                       ┌─────────────┴─────────────┐
+│         TABLE_SCAN        ││         HASH_JOIN         │                                                                                       │       HASH_GROUP_BY       │
+│    ────────────────────   ││    ────────────────────   │                                                                                       │    ────────────────────   │
+│         Function:         ││      Join Type: SEMI      │                                                                                       │          Groups:          │
+│        READ_PARQUET       ││                           │                                                                                       │             #1            │
+│                           ││        Conditions:        │                                                                                       │             #0            │
+│        Projections:       ││ cnpj_ordem IS NOT DISTINCT│                                                                                       │                           │
+│        cnpj_basico        ││       FROM cnpj_ordem     │                                                                                       │                           │
+│         cnpj_ordem        ││     cnpj_basico IS NOT    │                                                                                       │                           │
+│          cnpj_dv          ││  DISTINCT FROM cnpj_basico│                                                                                       │                           │
+│        razao_social       ││                           │                                                                                       │           0.70s           │
+│       nome_fantasia       ││                           │                                                                                       │                           │
+│     situacao_cadastral    ││                           │                                                                                       │                           │
+│             uf            ││                           │                                                                                       │                           │
+│         municipio         ││           0.17s           ├──────────────┐                                                                        │                           │
+│                           ││                           │              │                                                                        │                           │
+│    Total Files Read: 1    ││                           │              │                                                                        │                           │
+│                           ││                           │              │                                                                        │                           │
+│        Filename(s):       ││                           │              │                                                                        │                           │
+│       dados/parquet       ││                           │              │                                                                        │                           │
+│/estabelecimento_empresaria││                           │              │                                                                        │                           │
+│         l.parquet         ││                           │              │                                                                        │                           │
+│                           ││                           │              │                                                                        │                           │
+│                           ││                           │              │                                                                        │                           │
+│                           ││                           │              │                                                                        │                           │
+│       3,712,955 rows      ││          510 rows         │              │                                                                        │       3,712,955 rows      │
+│           1.29s           ││          (0.17s)          │              │                                                                        │          (0.70s)          │
+└───────────────────────────┘└─────────────┬─────────────┘              │                                                                        └───────────────────────────┘
+                             ┌─────────────┴─────────────┐┌─────────────┴─────────────┐
+                             │      COLUMN_DATA_SCAN     ││         PROJECTION        │
+                             │                           ││    ────────────────────   │
+                             │                           ││         cnpj_ordem        │
+                             │           0.01s           ││        cnpj_basico        │
+                             │                           ││                           │
+                             │                           ││                           │
+                             │                           ││                           │
+                             │       3,712,955 rows      ││          510 rows         │
+                             │          (0.01s)          ││           0.00s           │
+                             └───────────────────────────┘└─────────────┬─────────────┘
+                                                          ┌─────────────┴─────────────┐
+                                                          │         HASH_JOIN         │
+                                                          │    ────────────────────   │
+                                                          │      Join Type: INNER     │
+                                                          │                           │
+                                                          │        Conditions:        │
+                                                          │ cnpj_basico = cnpj_basico │
+                                                          │  cnpj_ordem = cnpj_ordem  ├──────────────┐
+                                                          │                           │              │
+                                                          │                           │              │
+                                                          │                           │              │
+                                                          │          510 rows         │              │
+                                                          │           0.17s           │              │
+                                                          └─────────────┬─────────────┘              │
+                                                          ┌─────────────┴─────────────┐┌─────────────┴─────────────┐
+                                                          │         DELIM_SCAN        ││         HASH_JOIN         │
+                                                          │    ────────────────────   ││    ────────────────────   │
+                                                          │       Delim Index: 1      ││      Join Type: INNER     │
+                                                          │                           ││                           │
+                                                          │                           ││        Conditions:        │
+                                                          │                           ││       socio_id = id       ├──────────────┐
+                                                          │                           ││                           │              │
+                                                          │           0.00s           ││                           │              │
+                                                          │                           ││                           │              │
+                                                          │           0 rows          ││          510 rows         │              │
+                                                          │          (0.00s)          ││           0.01s           │              │
+                                                          └───────────────────────────┘└─────────────┬─────────────┘              │
+                                                                                       ┌─────────────┴─────────────┐┌─────────────┴─────────────┐
+                                                                                       │         TABLE_SCAN        ││         TABLE_SCAN        │
+                                                                                       │    ────────────────────   ││    ────────────────────   │
+                                                                                       │         Function:         ││         Function:         │
+                                                                                       │        READ_PARQUET       ││        READ_PARQUET       │
+                                                                                       │                           ││                           │
+                                                                                       │        Projections:       ││      Projections: id      │
+                                                                                       │          socio_id         ││                           │
+                                                                                       │        cnpj_basico        ││          Filters:         │
+                                                                                       │         cnpj_ordem        ││nome_socio='AZZAS 2154 S.A'│
+                                                                                       │                           ││                           │
+                                                                                       │      Dynamic Filters:     ││    Total Files Read: 1    │
+                                                                                       │   optional: socio_id IN   ││                           │
+                                                                                       │  (265472, 381101, 456499, ││        Filename(s):       │
+                                                                                       │    666188) AND optional:  ││dados/parquet/socio.parquet│
+                                                                                       │    socio_id>=265472 AND   ││                           │
+                                                                                       │ optional: socio_id<=666188││                           │
+                                                                                       │                           ││                           │
+                                                                                       │    Total Files Read: 1    ││                           │
+                                                                                       │                           ││           0.12s           │
+                                                                                       │        Filename(s):       ││                           │
+                                                                                       │  dados/parquet/faz_parte  ││                           │
+                                                                                       │          .parquet         ││                           │
+                                                                                       │                           ││                           │
+                                                                                       │                           ││                           │
+                                                                                       │                           ││                           │
+                                                                                       │        591,631 rows       ││           4 rows          │
+                                                                                       │           0.07s           ││          (0.12s)          │
+                                                                                       └───────────────────────────┘└───────────────────────────┘

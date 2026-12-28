@@ -1,0 +1,15 @@
+etapa,segundos
+01_criar_tabelas.sql,0.63
+carga natureza_juridica,0.12
+carga qualificacao_socio,0.23
+carga pais,0.12
+carga municipio,0.13
+carga atividade_economica,0.23
+carga motivo_situacao_cadastral,0.12
+carga estabelecimento_empresarial,40.14
+carga estabelecimento_cnae_secundaria,5.15
+carga socio,2.64
+carga faz_parte,0.92
+02_criar_chaves.sql,44.49
+VACUUM ANALYZE,3.32
+total,98.23

@@ -1,0 +1,786 @@
+=== C01 Indicadores gerais do painel
+Aggregate  (cost=586745.88..586745.89 rows=1 width=32) (actual time=4472.631..4472.632 rows=1 loops=1)
+  Buffers: shared hit=3577286
+  ->  Index Scan using pk_estabelecimento_empresarial on estabelecimento_empresarial  (cost=0.43..540333.95 rows=3712955 width=12) (actual time=0.080..2555.613 rows=3712955 loops=1)
+        Buffers: shared hit=3577286
+Planning:
+  Buffers: shared hit=287
+Planning Time: 12.915 ms
+Execution Time: 4472.975 ms
+
+
+=== C02 Estabelecimentos por UF e situação cadastral
+Finalize GroupAggregate  (cost=117168.63..117293.17 rows=135 width=13) (actual time=706.763..847.755 rows=139 loops=1)
+  Group Key: uf, situacao_cadastral
+  Buffers: shared hit=106985
+  ->  Gather Merge  (cost=117168.63..117284.73 rows=945 width=13) (actual time=706.753..847.295 rows=1080 loops=1)
+        Workers Planned: 7
+        Workers Launched: 7
+        Buffers: shared hit=106985
+        ->  Sort  (cost=116168.51..116168.85 rows=135 width=13) (actual time=577.993..578.005 rows=135 loops=8)
+              Sort Key: uf, situacao_cadastral
+              Sort Method: quicksort  Memory: 29kB
+              Buffers: shared hit=106985
+              Worker 0:  Sort Method: quicksort  Memory: 29kB
+              Worker 1:  Sort Method: quicksort  Memory: 29kB
+              Worker 2:  Sort Method: quicksort  Memory: 29kB
+              Worker 3:  Sort Method: quicksort  Memory: 29kB
+              Worker 4:  Sort Method: quicksort  Memory: 29kB
+              Worker 5:  Sort Method: quicksort  Memory: 29kB
+              Worker 6:  Sort Method: quicksort  Memory: 29kB
+              ->  Partial HashAggregate  (cost=116162.39..116163.74 rows=135 width=13) (actual time=577.715..577.761 rows=135 loops=8)
+                    Group Key: uf, situacao_cadastral
+                    Batches: 1  Memory Usage: 48kB
+                    Buffers: shared hit=106880
+                    Worker 0:  Batches: 1  Memory Usage: 48kB
+                    Worker 1:  Batches: 1  Memory Usage: 48kB
+                    Worker 2:  Batches: 1  Memory Usage: 48kB
+                    Worker 3:  Batches: 1  Memory Usage: 48kB
+                    Worker 4:  Batches: 1  Memory Usage: 48kB
+                    Worker 5:  Batches: 1  Memory Usage: 48kB
+                    Worker 6:  Batches: 1  Memory Usage: 48kB
+                    ->  Parallel Seq Scan on estabelecimento_empresarial  (cost=0.00..112184.22 rows=530422 width=5) (actual time=0.030..124.128 rows=464119 loops=8)
+                          Buffers: shared hit=106880
+Planning:
+  Buffers: shared hit=289
+Planning Time: 12.588 ms
+Execution Time: 848.221 ms
+
+
+=== C03 Aberturas de estabelecimentos por ano
+Sort  (cost=51250.99..51280.79 rows=11918 width=40) (actual time=547.943..557.299 rows=27 loops=1)
+  Sort Key: (EXTRACT(year FROM data_inicio_atividade))
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=37819
+  ->  Finalize HashAggregate  (cost=50295.12..50444.09 rows=11918 width=40) (actual time=547.766..557.205 rows=27 loops=1)
+        Group Key: (EXTRACT(year FROM data_inicio_atividade))
+        Batches: 1  Memory Usage: 409kB
+        Buffers: shared hit=37816
+        ->  Gather  (cost=41386.41..49877.99 rows=83426 width=40) (actual time=546.625..556.995 rows=182 loops=1)
+              Workers Planned: 7
+              Workers Launched: 7
+              Buffers: shared hit=37816
+              ->  Partial HashAggregate  (cost=40386.41..40535.39 rows=11918 width=40) (actual time=425.308..425.387 rows=23 loops=8)
+                    Group Key: EXTRACT(year FROM data_inicio_atividade)
+                    Batches: 1  Memory Usage: 409kB
+                    Buffers: shared hit=37816
+                    Worker 0:  Batches: 1  Memory Usage: 409kB
+                    Worker 1:  Batches: 1  Memory Usage: 409kB
+                    Worker 2:  Batches: 1  Memory Usage: 409kB
+                    Worker 3:  Batches: 1  Memory Usage: 409kB
+                    Worker 4:  Batches: 1  Memory Usage: 409kB
+                    Worker 5:  Batches: 1  Memory Usage: 409kB
+                    Worker 6:  Batches: 1  Memory Usage: 409kB
+                    ->  Parallel Index Only Scan using ix_estab_data_inicio_atividade on estabelecimento_empresarial  (cost=0.43..38253.12 rows=426658 width=32) (actual time=0.184..209.331 rows=375491 loops=8)
+                          Index Cond: (data_inicio_atividade >= '2000-01-01'::date)
+                          Heap Fetches: 0
+                          Buffers: shared hit=37816
+Planning:
+  Buffers: shared hit=293
+Planning Time: 11.264 ms
+Execution Time: 557.888 ms
+
+
+=== C04 Simples Nacional e MEI entre os ativos, por UF
+Finalize GroupAggregate  (cost=115970.15..115995.87 rows=27 width=59) (actual time=521.703..655.487 rows=28 loops=1)
+  Group Key: uf
+  Buffers: shared hit=106936
+  ->  Gather Merge  (cost=115970.15..115993.37 rows=189 width=27) (actual time=521.678..655.281 rows=224 loops=1)
+        Workers Planned: 7
+        Workers Launched: 7
+        Buffers: shared hit=106936
+        ->  Sort  (cost=114970.03..114970.10 rows=27 width=27) (actual time=376.362..376.367 rows=28 loops=8)
+              Sort Key: uf
+              Sort Method: quicksort  Memory: 26kB
+              Buffers: shared hit=106936
+              Worker 0:  Sort Method: quicksort  Memory: 26kB
+              Worker 1:  Sort Method: quicksort  Memory: 26kB
+              Worker 2:  Sort Method: quicksort  Memory: 26kB
+              Worker 3:  Sort Method: quicksort  Memory: 26kB
+              Worker 4:  Sort Method: quicksort  Memory: 26kB
+              Worker 5:  Sort Method: quicksort  Memory: 26kB
+              Worker 6:  Sort Method: quicksort  Memory: 26kB
+              ->  Partial HashAggregate  (cost=114969.12..114969.39 rows=27 width=27) (actual time=376.278..376.289 rows=28 loops=8)
+                    Group Key: uf
+                    Batches: 1  Memory Usage: 24kB
+                    Buffers: shared hit=106880
+                    Worker 0:  Batches: 1  Memory Usage: 24kB
+                    Worker 1:  Batches: 1  Memory Usage: 24kB
+                    Worker 2:  Batches: 1  Memory Usage: 24kB
+                    Worker 3:  Batches: 1  Memory Usage: 24kB
+                    Worker 4:  Batches: 1  Memory Usage: 24kB
+                    Worker 5:  Batches: 1  Memory Usage: 24kB
+                    Worker 6:  Batches: 1  Memory Usage: 24kB
+                    ->  Parallel Seq Scan on estabelecimento_empresarial  (cost=0.00..113510.28 rows=145884 width=5) (actual time=0.035..255.736 rows=127589 loops=8)
+                          Filter: (situacao_cadastral = 2)
+                          Rows Removed by Filter: 336530
+                          Buffers: shared hit=106880
+Planning:
+  Buffers: shared hit=300
+Planning Time: 11.962 ms
+Execution Time: 655.796 ms
+
+
+=== C05 Os 20 municípios com mais estabelecimentos ativos
+Limit  (cost=147026.06..147026.11 rows=20 width=25) (actual time=1761.519..1761.525 rows=20 loops=1)
+  Buffers: shared hit=105619
+  ->  Sort  (cost=147026.06..147402.17 rows=150444 width=25) (actual time=1761.516..1761.520 rows=20 loops=1)
+        Sort Key: (count(*)) DESC, m.codigo
+        Sort Method: top-N heapsort  Memory: 27kB
+        Buffers: shared hit=105619
+        ->  HashAggregate  (cost=141518.36..143022.80 rows=150444 width=25) (actual time=1758.777..1760.423 rows=5565 loops=1)
+              Group Key: m.codigo, e.uf
+              Batches: 1  Memory Usage: 6673kB
+              Buffers: shared hit=105613
+              ->  Hash Join  (cost=11531.99..133859.47 rows=1021186 width=17) (actual time=79.645..1372.289 rows=1020712 loops=1)
+                    Hash Cond: (e.municipio = m.codigo)
+                    Buffers: shared hit=105613
+                    ->  Bitmap Heap Scan on estabelecimento_empresarial e  (cost=11374.62..131019.45 rows=1021186 width=5) (actual time=78.424..752.905 rows=1020712 loops=1)
+                          Recheck Cond: (situacao_cadastral = 2)
+                          Heap Blocks: exact=104716
+                          Buffers: shared hit=105581
+                          ->  Bitmap Index Scan on ix_estab_situacao_cadastral  (cost=0.00..11119.33 rows=1021186 width=0) (actual time=51.662..51.663 rows=1020712 loops=1)
+                                Index Cond: (situacao_cadastral = 2)
+                                Buffers: shared hit=865
+                    ->  Hash  (cost=87.72..87.72 rows=5572 width=14) (actual time=1.177..1.178 rows=5572 loops=1)
+                          Buckets: 8192  Batches: 1  Memory Usage: 318kB
+                          Buffers: shared hit=32
+                          ->  Seq Scan on municipio m  (cost=0.00..87.72 rows=5572 width=14) (actual time=0.033..0.476 rows=5572 loops=1)
+                                Buffers: shared hit=32
+Planning:
+  Buffers: shared hit=405
+Planning Time: 13.527 ms
+Execution Time: 1764.804 ms
+
+
+=== C06 Motivos das baixas
+Limit  (cost=116926.25..116926.28 rows=10 width=49) (actual time=663.044..778.816 rows=10 loops=1)
+  Buffers: shared hit=106961
+  ->  Sort  (cost=116926.25..116926.41 rows=64 width=49) (actual time=663.039..778.809 rows=10 loops=1)
+        Sort Key: (count(*)) DESC, mo.codigo
+        Sort Method: quicksort  Memory: 26kB
+        Buffers: shared hit=106961
+        ->  Finalize GroupAggregate  (cost=116866.95..116924.87 rows=64 width=49) (actual time=662.885..778.729 rows=19 loops=1)
+              Group Key: mo.codigo
+              Buffers: shared hit=106958
+              ->  Gather Merge  (cost=116866.95..116921.99 rows=448 width=49) (actual time=662.873..778.686 rows=141 loops=1)
+                    Workers Planned: 7
+                    Workers Launched: 7
+                    Buffers: shared hit=106958
+                    ->  Sort  (cost=115866.83..115866.99 rows=64 width=49) (actual time=527.286..527.289 rows=18 loops=8)
+                          Sort Key: mo.codigo
+                          Sort Method: quicksort  Memory: 25kB
+                          Buffers: shared hit=106958
+                          Worker 0:  Sort Method: quicksort  Memory: 25kB
+                          Worker 1:  Sort Method: quicksort  Memory: 26kB
+                          Worker 2:  Sort Method: quicksort  Memory: 25kB
+                          Worker 3:  Sort Method: quicksort  Memory: 26kB
+                          Worker 4:  Sort Method: quicksort  Memory: 26kB
+                          Worker 5:  Sort Method: quicksort  Memory: 25kB
+                          Worker 6:  Sort Method: quicksort  Memory: 25kB
+                          ->  Partial HashAggregate  (cost=115864.27..115864.91 rows=64 width=49) (actual time=527.227..527.234 rows=18 loops=8)
+                                Group Key: mo.codigo
+                                Batches: 1  Memory Usage: 24kB
+                                Buffers: shared hit=106909
+                                Worker 0:  Batches: 1  Memory Usage: 24kB
+                                Worker 1:  Batches: 1  Memory Usage: 24kB
+                                Worker 2:  Batches: 1  Memory Usage: 24kB
+                                Worker 3:  Batches: 1  Memory Usage: 24kB
+                                Worker 4:  Batches: 1  Memory Usage: 24kB
+                                Worker 5:  Batches: 1  Memory Usage: 24kB
+                                Worker 6:  Batches: 1  Memory Usage: 24kB
+                                ->  Hash Join  (cost=2.44..114356.64 rows=301527 width=41) (actual time=2.432..427.128 rows=263306 loops=8)
+                                      Hash Cond: (e.motivo_situacao_cadastral = mo.codigo)
+                                      Buffers: shared hit=106909
+                                      ->  Parallel Seq Scan on estabelecimento_empresarial e  (cost=0.00..113510.28 rows=301527 width=2) (actual time=0.033..280.169 rows=263306 loops=8)
+                                            Filter: (situacao_cadastral = 8)
+                                            Rows Removed by Filter: 200814
+                                            Buffers: shared hit=106880
+                                      ->  Hash  (cost=1.64..1.64 rows=64 width=41) (actual time=2.346..2.347 rows=64 loops=8)
+                                            Buckets: 1024  Batches: 1  Memory Usage: 13kB
+                                            Buffers: shared hit=8
+                                            ->  Seq Scan on motivo_situacao_cadastral mo  (cost=0.00..1.64 rows=64 width=41) (actual time=2.300..2.308 rows=64 loops=8)
+                                                  Buffers: shared hit=8
+Planning:
+  Buffers: shared hit=363
+Planning Time: 16.203 ms
+Execution Time: 779.271 ms
+
+
+=== C07 As 15 atividades secundárias mais frequentes
+Limit  (cost=55589.45..55589.49 rows=15 width=67) (actual time=922.551..937.134 rows=15 loops=1)
+  Buffers: shared hit=38329
+  ->  Sort  (cost=55589.45..55592.85 rows=1359 width=67) (actual time=922.545..937.125 rows=15 loops=1)
+        Sort Key: (count(*)) DESC, a.codigo
+        Sort Method: top-N heapsort  Memory: 27kB
+        Buffers: shared hit=38329
+        ->  Finalize GroupAggregate  (cost=54326.22..55556.11 rows=1359 width=67) (actual time=917.801..936.736 rows=1151 loops=1)
+              Group Key: a.codigo
+              Buffers: shared hit=38326
+              ->  Gather Merge  (cost=54326.22..55494.96 rows=9513 width=67) (actual time=917.793..934.973 rows=7233 loops=1)
+                    Workers Planned: 7
+                    Workers Launched: 7
+                    Buffers: shared hit=38326
+                    ->  Sort  (cost=53326.10..53329.49 rows=1359 width=67) (actual time=785.471..785.559 rows=904 loops=8)
+                          Sort Key: a.codigo
+                          Sort Method: quicksort  Memory: 105kB
+                          Buffers: shared hit=38326
+                          Worker 0:  Sort Method: quicksort  Memory: 106kB
+                          Worker 1:  Sort Method: quicksort  Memory: 104kB
+                          Worker 2:  Sort Method: quicksort  Memory: 103kB
+                          Worker 3:  Sort Method: quicksort  Memory: 102kB
+                          Worker 4:  Sort Method: quicksort  Memory: 104kB
+                          Worker 5:  Sort Method: quicksort  Memory: 106kB
+                          Worker 6:  Sort Method: quicksort  Memory: 100kB
+                          ->  Partial HashAggregate  (cost=53241.78..53255.37 rows=1359 width=67) (actual time=784.704..784.987 rows=904 loops=8)
+                                Group Key: a.codigo
+                                Batches: 1  Memory Usage: 321kB
+                                Buffers: shared hit=38277
+                                Worker 0:  Batches: 1  Memory Usage: 321kB
+                                Worker 1:  Batches: 1  Memory Usage: 193kB
+                                Worker 2:  Batches: 1  Memory Usage: 193kB
+                                Worker 3:  Batches: 1  Memory Usage: 193kB
+                                Worker 4:  Batches: 1  Memory Usage: 321kB
+                                Worker 5:  Batches: 1  Memory Usage: 321kB
+                                Worker 6:  Batches: 1  Memory Usage: 193kB
+                                ->  Hash Join  (cost=46.58..48969.38 rows=854480 width=59) (actual time=3.447..518.923 rows=747670 loops=8)
+                                      Hash Cond: (c.codigo_cnae = a.codigo)
+                                      Buffers: shared hit=38277
+                                      ->  Parallel Seq Scan on estabelecimento_cnae_secundaria c  (cost=0.00..46672.80 rows=854480 width=4) (actual time=0.031..115.266 rows=747670 loops=8)
+                                            Buffers: shared hit=38128
+                                      ->  Hash  (cost=29.59..29.59 rows=1359 width=59) (actual time=3.374..3.375 rows=1359 loops=8)
+                                            Buckets: 2048  Batches: 1  Memory Usage: 138kB
+                                            Buffers: shared hit=128
+                                            ->  Seq Scan on atividade_economica a  (cost=0.00..29.59 rows=1359 width=59) (actual time=2.700..2.957 rows=1359 loops=8)
+                                                  Buffers: shared hit=128
+Planning:
+  Buffers: shared hit=227
+Planning Time: 6.553 ms
+Execution Time: 937.469 ms
+
+
+=== C08 Quantidade de CNAEs secundárias por estabelecimento ativo
+Finalize GroupAggregate  (cost=279751.88..279932.88 rows=200 width=16) (actual time=8390.853..8563.570 rows=99 loops=1)
+  Group Key: (COALESCE(s.quantidade, '0'::bigint))
+  Buffers: shared hit=411981
+  ->  Gather Merge  (cost=279751.88..279923.88 rows=1400 width=16) (actual time=8390.835..8563.438 rows=551 loops=1)
+        Workers Planned: 7
+        Workers Launched: 7
+        Buffers: shared hit=411981
+        ->  Sort  (cost=278751.76..278752.26 rows=200 width=16) (actual time=8248.750..8248.765 rows=69 loops=8)
+              Sort Key: (COALESCE(s.quantidade, '0'::bigint))
+              Sort Method: quicksort  Memory: 27kB
+              Buffers: shared hit=411981
+              Worker 0:  Sort Method: quicksort  Memory: 27kB
+              Worker 1:  Sort Method: quicksort  Memory: 26kB
+              Worker 2:  Sort Method: quicksort  Memory: 26kB
+              Worker 3:  Sort Method: quicksort  Memory: 26kB
+              Worker 4:  Sort Method: quicksort  Memory: 27kB
+              Worker 5:  Sort Method: quicksort  Memory: 26kB
+              Worker 6:  Sort Method: quicksort  Memory: 27kB
+              ->  Partial HashAggregate  (cost=278742.11..278744.11 rows=200 width=16) (actual time=8248.659..8248.686 rows=69 loops=8)
+                    Group Key: COALESCE(s.quantidade, '0'::bigint)
+                    Batches: 1  Memory Usage: 40kB
+                    Buffers: shared hit=411925
+                    Worker 0:  Batches: 1  Memory Usage: 40kB
+                    Worker 1:  Batches: 1  Memory Usage: 40kB
+                    Worker 2:  Batches: 1  Memory Usage: 40kB
+                    Worker 3:  Batches: 1  Memory Usage: 40kB
+                    Worker 4:  Batches: 1  Memory Usage: 40kB
+                    Worker 5:  Batches: 1  Memory Usage: 40kB
+                    Worker 6:  Batches: 1  Memory Usage: 40kB
+                    ->  Hash Left Join  (cost=163736.52..278012.69 rows=145884 width=8) (actual time=7830.156..8205.048 rows=127589 loops=8)
+                          Hash Cond: (((e.cnpj_basico)::text = (s.cnpj_basico)::text) AND ((e.cnpj_ordem)::text = (s.cnpj_ordem)::text))
+                          Buffers: shared hit=411925
+                          ->  Parallel Seq Scan on estabelecimento_empresarial e  (cost=0.00..113510.28 rows=145884 width=14) (actual time=0.138..230.835 rows=127589 loops=8)
+                                Filter: (situacao_cadastral = 2)
+                                Rows Removed by Filter: 336530
+                                Buffers: shared hit=106880
+                          ->  Hash  (cost=154764.48..154764.48 rows=598136 width=22) (actual time=7826.152..7826.156 rows=1710733 loops=8)
+                                Buckets: 2097152 (originally 1048576)  Batches: 1 (originally 1)  Memory Usage: 106599kB
+                                Buffers: shared hit=305024
+                                ->  Subquery Scan on s  (cost=142801.77..154764.48 rows=598136 width=22) (actual time=5548.414..6729.814 rows=1710733 loops=8)
+                                      Buffers: shared hit=305024
+                                      ->  HashAggregate  (cost=142801.77..148783.12 rows=598136 width=22) (actual time=5548.412..6437.064 rows=1710733 loops=8)
+                                            Group Key: estabelecimento_cnae_secundaria.cnpj_basico, estabelecimento_cnae_secundaria.cnpj_ordem
+                                            Batches: 1  Memory Usage: 213009kB
+                                            Buffers: shared hit=305024
+                                            Worker 0:  Batches: 1  Memory Usage: 213009kB
+                                            Worker 1:  Batches: 1  Memory Usage: 213009kB
+                                            Worker 2:  Batches: 1  Memory Usage: 213009kB
+                                            Worker 3:  Batches: 1  Memory Usage: 213009kB
+                                            Worker 4:  Batches: 1  Memory Usage: 213009kB
+                                            Worker 5:  Batches: 1  Memory Usage: 213009kB
+                                            Worker 6:  Batches: 1  Memory Usage: 213009kB
+                                            ->  Seq Scan on estabelecimento_cnae_secundaria  (cost=0.00..97941.58 rows=5981358 width=14) (actual time=2.602..910.353 rows=5981358 loops=8)
+                                                  Buffers: shared hit=305024
+Planning:
+  Buffers: shared hit=437
+Planning Time: 13.851 ms
+Execution Time: 8606.217 ms
+
+
+=== C09 Faixa etária dos sócios de estabelecimentos ativos
+GroupAggregate  (cost=141528.57..176518.31 rows=10 width=10) (actual time=785.213..1074.486 rows=10 loops=1)
+  Group Key: s.faixa_etaria
+  Buffers: shared hit=124685
+  ->  Gather Merge  (cost=141528.57..175149.90 rows=273662 width=6) (actual time=781.855..1024.746 rows=322608 loops=1)
+        Workers Planned: 7
+        Workers Launched: 7
+        Buffers: shared hit=124685
+        ->  Sort  (cost=140528.45..140626.18 rows=39095 width=6) (actual time=649.081..653.330 rows=40326 loops=8)
+              Sort Key: s.faixa_etaria, s.id
+              Sort Method: quicksort  Memory: 2584kB
+              Buffers: shared hit=124685
+              Worker 0:  Sort Method: quicksort  Memory: 2563kB
+              Worker 1:  Sort Method: quicksort  Memory: 2553kB
+              Worker 2:  Sort Method: quicksort  Memory: 2381kB
+              Worker 3:  Sort Method: quicksort  Memory: 2584kB
+              Worker 4:  Sort Method: quicksort  Memory: 2389kB
+              Worker 5:  Sort Method: quicksort  Memory: 2383kB
+              Worker 6:  Sort Method: quicksort  Memory: 2416kB
+              ->  Parallel Hash Join  (cost=128892.20..137546.53 rows=39095 width=6) (actual time=436.561..611.060 rows=40326 loops=8)
+                    Hash Cond: (f.socio_id = s.id)
+                    Buffers: shared hit=124384
+                    ->  Parallel Hash Join  (cost=115698.54..124250.25 rows=39095 width=4) (actual time=324.210..453.703 rows=40326 loops=8)
+                          Hash Cond: (((f.cnpj_basico)::text = (e.cnpj_basico)::text) AND ((f.cnpj_ordem)::text = (e.cnpj_ordem)::text))
+                          Buffers: shared hit=113390
+                          ->  Parallel Seq Scan on faz_parte f  (cost=0.00..7805.45 rows=142145 width=18) (actual time=0.012..19.156 rows=124377 loops=8)
+                                Buffers: shared hit=6384
+                          ->  Parallel Hash  (cost=113510.28..113510.28 rows=145884 width=14) (actual time=323.194..323.195 rows=127589 loops=8)
+                                Buckets: 1048576  Batches: 1  Memory Usage: 56224kB
+                                Buffers: shared hit=106880
+                                ->  Parallel Seq Scan on estabelecimento_empresarial e  (cost=0.00..113510.28 rows=145884 width=14) (actual time=0.098..234.223 rows=127589 loops=8)
+                                      Filter: (situacao_cadastral = 2)
+                                      Rows Removed by Filter: 336530
+                                      Buffers: shared hit=106880
+                    ->  Parallel Hash  (cost=11784.96..11784.96 rows=112696 width=6) (actual time=111.630..111.631 rows=98609 loops=8)
+                          Buckets: 1048576  Batches: 1  Memory Usage: 39200kB
+                          Buffers: shared hit=10658
+                          ->  Parallel Seq Scan on socio s  (cost=0.00..11784.96 rows=112696 width=6) (actual time=0.029..50.374 rows=98609 loops=8)
+                                Buffers: shared hit=10658
+Planning:
+  Buffers: shared hit=608
+Planning Time: 22.716 ms
+Execution Time: 1075.247 ms
+
+
+=== C10 Os 3 municípios com mais ativos em cada UF
+Incremental Sort  (cost=156013.02..168417.14 rows=150444 width=33) (actual time=1782.401..1782.903 rows=80 loops=1)
+  Sort Key: e.uf, (row_number() OVER (?))
+  Presorted Key: e.uf
+  Full-sort Groups: 3  Sort Method: quicksort  Average Memory: 26kB  Peak Memory: 26kB
+  Buffers: shared hit=105622
+  ->  WindowAgg  (cost=155960.15..159345.12 rows=150444 width=33) (actual time=1781.909..1782.735 rows=80 loops=1)
+        Run Condition: (row_number() OVER (?) <= 3)
+        Buffers: shared hit=105616
+        ->  Sort  (cost=155960.13..156336.24 rows=150444 width=25) (actual time=1781.894..1782.170 rows=5565 loops=1)
+              Sort Key: e.uf, (count(*)) DESC, m.codigo
+              Sort Method: quicksort  Memory: 453kB
+              Buffers: shared hit=105616
+              ->  HashAggregate  (cost=141518.36..143022.80 rows=150444 width=25) (actual time=1773.765..1775.472 rows=5565 loops=1)
+                    Group Key: e.uf, m.codigo
+                    Batches: 1  Memory Usage: 6673kB
+                    Buffers: shared hit=105613
+                    ->  Hash Join  (cost=11531.99..133859.47 rows=1021186 width=17) (actual time=92.513..1381.296 rows=1020712 loops=1)
+                          Hash Cond: (e.municipio = m.codigo)
+                          Buffers: shared hit=105613
+                          ->  Bitmap Heap Scan on estabelecimento_empresarial e  (cost=11374.62..131019.45 rows=1021186 width=5) (actual time=90.376..763.852 rows=1020712 loops=1)
+                                Recheck Cond: (situacao_cadastral = 2)
+                                Heap Blocks: exact=104716
+                                Buffers: shared hit=105581
+                                ->  Bitmap Index Scan on ix_estab_situacao_cadastral  (cost=0.00..11119.33 rows=1021186 width=0) (actual time=59.761..59.761 rows=1020712 loops=1)
+                                      Index Cond: (situacao_cadastral = 2)
+                                      Buffers: shared hit=865
+                          ->  Hash  (cost=87.72..87.72 rows=5572 width=14) (actual time=2.076..2.077 rows=5572 loops=1)
+                                Buckets: 8192  Batches: 1  Memory Usage: 318kB
+                                Buffers: shared hit=32
+                                ->  Seq Scan on municipio m  (cost=0.00..87.72 rows=5572 width=14) (actual time=0.039..0.824 rows=5572 loops=1)
+                                      Buffers: shared hit=32
+Planning:
+  Buffers: shared hit=414
+Planning Time: 14.533 ms
+Execution Time: 1786.246 ms
+
+
+=== C11 Capital social das matrizes ativas, por porte
+GroupAggregate  (cost=230421.20..245028.31 rows=3 width=74) (actual time=1656.692..1686.697 rows=4 loops=1)
+  Group Key: porte_empresa
+  Buffers: shared hit=105592
+  ->  Sort  (cost=230421.20..232855.71 rows=973803 width=6) (actual time=1070.178..1123.693 rows=981712 loops=1)
+        Sort Key: porte_empresa
+        Sort Method: quicksort  Memory: 48139kB
+        Buffers: shared hit=105584
+        ->  Bitmap Heap Scan on estabelecimento_empresarial  (cost=11362.78..133560.57 rows=973803 width=6) (actual time=79.351..902.163 rows=981712 loops=1)
+              Recheck Cond: (situacao_cadastral = 2)
+              Filter: (identificador_matriz_filial = 1)
+              Rows Removed by Filter: 39000
+              Heap Blocks: exact=104716
+              Buffers: shared hit=105581
+              ->  Bitmap Index Scan on ix_estab_situacao_cadastral  (cost=0.00..11119.33 rows=1021186 width=0) (actual time=52.547..52.547 rows=1020712 loops=1)
+                    Index Cond: (situacao_cadastral = 2)
+                    Buffers: shared hit=865
+Planning:
+  Buffers: shared hit=308
+Planning Time: 10.337 ms
+Execution Time: 1690.519 ms
+
+
+=== C12 Busca por parte do nome fantasia
+Limit  (cost=722.79..722.84 rows=20 width=32) (actual time=37.946..37.951 rows=20 loops=1)
+  Buffers: shared hit=3358
+  ->  Sort  (cost=722.79..722.90 rows=42 width=32) (actual time=37.941..37.944 rows=20 loops=1)
+        Sort Key: cnpj_basico, cnpj_ordem
+        Sort Method: top-N heapsort  Memory: 27kB
+        Buffers: shared hit=3358
+        ->  Bitmap Heap Scan on estabelecimento_empresarial  (cost=120.90..721.68 rows=42 width=32) (actual time=17.340..37.623 rows=589 loops=1)
+              Recheck Cond: (nome_fantasia ~~ '%MODA PRAIA%'::text)
+              Rows Removed by Index Recheck: 319
+              Filter: (situacao_cadastral = 2)
+              Rows Removed by Filter: 2087
+              Heap Blocks: exact=2931
+              Buffers: shared hit=3355
+              ->  Bitmap Index Scan on ix_estab_nome_fantasia_trgm  (cost=0.00..120.89 rows=154 width=0) (actual time=16.739..16.739 rows=2995 loops=1)
+                    Index Cond: (nome_fantasia ~~ '%MODA PRAIA%'::text)
+                    Buffers: shared hit=424
+Planning:
+  Buffers: shared hit=340
+Planning Time: 14.420 ms
+Execution Time: 38.654 ms
+
+
+=== C13 Ficha de um estabelecimento (todas as colunas)
+Bitmap Heap Scan on estabelecimento_empresarial  (cost=4.62..2667.10 rows=708 width=316) (actual time=0.107..0.108 rows=1 loops=1)
+  Recheck Cond: (((cnpj_basico)::text = '45242914'::text) AND ((cnpj_ordem)::text = '0001'::text))
+  Heap Blocks: exact=1
+  Buffers: shared hit=4
+  ->  Bitmap Index Scan on pk_estabelecimento_empresarial  (cost=0.00..4.44 rows=708 width=0) (actual time=0.065..0.065 rows=1 loops=1)
+        Index Cond: (((cnpj_basico)::text = '45242914'::text) AND ((cnpj_ordem)::text = '0001'::text))
+        Buffers: shared hit=3
+Planning:
+  Buffers: shared hit=403
+Planning Time: 14.367 ms
+Execution Time: 0.179 ms
+
+
+=== C14 Estabelecimentos de uma empresa
+Sort  (cost=2841.81..2843.67 rows=743 width=27) (actual time=4.267..4.295 rows=486 loops=1)
+  Sort Key: cnpj_ordem
+  Sort Method: quicksort  Memory: 41kB
+  Buffers: shared hit=401
+  ->  Bitmap Heap Scan on estabelecimento_empresarial  (cost=18.19..2806.38 rows=743 width=27) (actual time=0.205..3.946 rows=486 loops=1)
+        Recheck Cond: ((cnpj_basico)::text = '45242914'::text)
+        Heap Blocks: exact=393
+        Buffers: shared hit=398
+        ->  Bitmap Index Scan on pk_estabelecimento_empresarial  (cost=0.00..18.00 rows=743 width=0) (actual time=0.126..0.126 rows=486 loops=1)
+              Index Cond: ((cnpj_basico)::text = '45242914'::text)
+              Buffers: shared hit=5
+Planning:
+  Buffers: shared hit=322
+Planning Time: 11.733 ms
+Execution Time: 4.385 ms
+
+
+=== C15 Sócios por país de origem
+Sort  (cost=14377.87..14391.26 rows=5355 width=23) (actual time=294.082..303.670 rows=62 loops=1)
+  Sort Key: (count(*)) DESC, s.pais
+  Sort Method: quicksort  Memory: 27kB
+  Buffers: shared hit=858
+  ->  Finalize HashAggregate  (cost=13992.67..14046.22 rows=5355 width=23) (actual time=293.934..303.576 rows=62 loops=1)
+        Group Key: s.pais, p.descricao
+        Batches: 1  Memory Usage: 217kB
+        Buffers: shared hit=852
+        ->  Gather  (cost=9909.48..13711.53 rows=37485 width=23) (actual time=293.538..303.456 rows=69 loops=1)
+              Workers Planned: 7
+              Workers Launched: 7
+              Buffers: shared hit=852
+              ->  Partial HashAggregate  (cost=8909.48..8963.03 rows=5355 width=23) (actual time=125.179..125.220 rows=9 loops=8)
+                    Group Key: s.pais, p.descricao
+                    Batches: 1  Memory Usage: 217kB
+                    Buffers: shared hit=852
+                    Worker 0:  Batches: 1  Memory Usage: 217kB
+                    Worker 1:  Batches: 1  Memory Usage: 217kB
+                    Worker 2:  Batches: 1  Memory Usage: 217kB
+                    Worker 3:  Batches: 1  Memory Usage: 217kB
+                    Worker 4:  Batches: 1  Memory Usage: 217kB
+                    Worker 5:  Batches: 1  Memory Usage: 217kB
+                    Worker 6:  Batches: 1  Memory Usage: 217kB
+                    ->  Hash Left Join  (cost=8.23..8064.26 rows=112696 width=15) (actual time=5.340..72.967 rows=98609 loops=8)
+                          Hash Cond: (s.pais = p.codigo)
+                          Buffers: shared hit=852
+                          ->  Parallel Index Only Scan using ix_socio_pais on socio s  (cost=0.42..7755.76 rows=112696 width=2) (actual time=0.282..24.266 rows=98609 loops=8)
+                                Heap Fetches: 0
+                                Buffers: shared hit=675
+                          ->  Hash  (cost=4.58..4.58 rows=258 width=15) (actual time=4.758..4.759 rows=258 loops=8)
+                                Buckets: 1024  Batches: 1  Memory Usage: 21kB
+                                Buffers: shared hit=156
+                                ->  Seq Scan on pais p  (cost=0.00..4.58 rows=258 width=15) (actual time=4.610..4.671 rows=258 loops=8)
+                                      Buffers: shared hit=156
+Planning:
+  Buffers: shared hit=255
+Planning Time: 7.406 ms
+Execution Time: 304.170 ms
+
+
+=== C16 Sócios por qualificação
+Sort  (cost=10883.47..10886.41 rows=1173 width=38) (actual time=257.409..266.861 rows=28 loops=1)
+  Sort Key: (count(*)) DESC, s.qualificacao_socio
+  Sort Method: quicksort  Memory: 26kB
+  Buffers: shared hit=850
+  ->  Finalize HashAggregate  (cost=10811.94..10823.67 rows=1173 width=38) (actual time=257.309..266.777 rows=28 loops=1)
+        Group Key: s.qualificacao_socio, q.descricao
+        Batches: 1  Memory Usage: 73kB
+        Buffers: shared hit=844
+        ->  Gather  (cost=9917.53..10750.36 rows=8211 width=38) (actual time=255.972..266.282 rows=47 loops=1)
+              Workers Planned: 7
+              Workers Launched: 7
+              Buffers: shared hit=844
+              ->  Partial HashAggregate  (cost=8917.53..8929.26 rows=1173 width=38) (actual time=132.672..132.682 rows=6 loops=8)
+                    Group Key: s.qualificacao_socio, q.descricao
+                    Batches: 1  Memory Usage: 73kB
+                    Buffers: shared hit=844
+                    Worker 0:  Batches: 1  Memory Usage: 73kB
+                    Worker 1:  Batches: 1  Memory Usage: 73kB
+                    Worker 2:  Batches: 1  Memory Usage: 73kB
+                    Worker 3:  Batches: 1  Memory Usage: 73kB
+                    Worker 4:  Batches: 1  Memory Usage: 73kB
+                    Worker 5:  Batches: 1  Memory Usage: 73kB
+                    Worker 6:  Batches: 1  Memory Usage: 73kB
+                    ->  Hash Join  (cost=2.98..8072.31 rows=112696 width=30) (actual time=2.090..73.879 rows=98609 loops=8)
+                          Hash Cond: (s.qualificacao_socio = q.codigo)
+                          Buffers: shared hit=844
+                          ->  Parallel Index Only Scan using ix_socio_qualificacao_socio on socio s  (cost=0.42..7755.76 rows=112696 width=2) (actual time=0.171..24.304 rows=98609 loops=8)
+                                Heap Fetches: 0
+                                Buffers: shared hit=675
+                          ->  Hash  (cost=1.69..1.69 rows=69 width=30) (actual time=1.866..1.867 rows=69 loops=8)
+                                Buckets: 1024  Batches: 1  Memory Usage: 13kB
+                                Buffers: shared hit=148
+                                ->  Seq Scan on qualificacao_socio q  (cost=0.00..1.69 rows=69 width=30) (actual time=1.819..1.834 rows=69 loops=8)
+                                      Buffers: shared hit=148
+Planning:
+  Buffers: shared hit=234
+Planning Time: 9.297 ms
+Execution Time: 267.121 ms
+
+
+=== C17 Sócios por país de origem e qualificação
+GroupAggregate  (cost=100128.00..119849.87 rows=788875 width=53) (actual time=976.184..1220.122 rows=150 loops=1)
+  Group Key: s.pais, s.qualificacao_socio, p.descricao, q.descricao
+  Buffers: shared hit=10667
+  ->  Sort  (cost=100128.00..102100.19 rows=788875 width=45) (actual time=976.153..1023.983 rows=788875 loops=1)
+        Sort Key: s.pais, s.qualificacao_socio, p.descricao, q.descricao
+        Sort Method: quicksort  Memory: 65424kB
+        Buffers: shared hit=10667
+        ->  Hash Join  (cost=10.36..22859.91 rows=788875 width=45) (actual time=0.183..604.955 rows=788875 loops=1)
+              Hash Cond: (s.qualificacao_socio = q.codigo)
+              Buffers: shared hit=10661
+              ->  Hash Left Join  (cost=7.80..20659.37 rows=788875 width=17) (actual time=0.117..398.526 rows=788875 loops=1)
+                    Hash Cond: (s.pais = p.codigo)
+                    Buffers: shared hit=10660
+                    ->  Seq Scan on socio s  (cost=0.00..18546.75 rows=788875 width=4) (actual time=0.019..96.628 rows=788875 loops=1)
+                          Buffers: shared hit=10658
+                    ->  Hash  (cost=4.58..4.58 rows=258 width=15) (actual time=0.086..0.086 rows=258 loops=1)
+                          Buckets: 1024  Batches: 1  Memory Usage: 21kB
+                          Buffers: shared hit=2
+                          ->  Seq Scan on pais p  (cost=0.00..4.58 rows=258 width=15) (actual time=0.017..0.044 rows=258 loops=1)
+                                Buffers: shared hit=2
+              ->  Hash  (cost=1.69..1.69 rows=69 width=30) (actual time=0.053..0.053 rows=69 loops=1)
+                    Buckets: 1024  Batches: 1  Memory Usage: 13kB
+                    Buffers: shared hit=1
+                    ->  Seq Scan on qualificacao_socio q  (cost=0.00..1.69 rows=69 width=30) (actual time=0.028..0.035 rows=69 loops=1)
+                          Buffers: shared hit=1
+Planning:
+  Buffers: shared hit=300
+Planning Time: 10.877 ms
+Execution Time: 1223.968 ms
+
+
+=== C18 Sócios por número de empresas
+Sort  (cost=169059.08..169059.58 rows=200 width=16) (actual time=2409.738..2409.744 rows=43 loops=1)
+  Sort Key: (count(DISTINCT f.cnpj_basico))
+  Sort Method: quicksort  Memory: 26kB
+  Buffers: shared hit=17048
+  ->  HashAggregate  (cost=169049.43..169051.43 rows=200 width=16) (actual time=2409.684..2409.696 rows=43 loops=1)
+        Group Key: count(DISTINCT f.cnpj_basico)
+        Batches: 1  Memory Usage: 40kB
+        Buffers: shared hit=17045
+        ->  GroupAggregate  (cost=146478.70..161477.07 rows=504824 width=44) (actual time=1720.872..2297.208 rows=685639 loops=1)
+              Group Key: s.nome_socio, s.cnpj_cpf_socio
+              Buffers: shared hit=17045
+              ->  Sort  (cost=146478.70..148966.24 rows=995013 width=45) (actual time=1720.841..1893.189 rows=995013 loops=1)
+                    Sort Key: s.nome_socio, s.cnpj_cpf_socio, f.cnpj_basico
+                    Sort Method: quicksort  Memory: 88862kB
+                    Buffers: shared hit=17045
+                    ->  Hash Join  (cost=28407.69..47353.74 rows=995013 width=45) (actual time=340.906..845.285 rows=995013 loops=1)
+                          Hash Cond: (f.socio_id = s.id)
+                          Buffers: shared hit=17042
+                          ->  Seq Scan on faz_parte f  (cost=0.00..16334.13 rows=995013 width=13) (actual time=0.023..77.572 rows=995013 loops=1)
+                                Buffers: shared hit=6384
+                          ->  Hash  (cost=18546.75..18546.75 rows=788875 width=40) (actual time=338.985..338.986 rows=788875 loops=1)
+                                Buckets: 1048576  Batches: 1  Memory Usage: 66181kB
+                                Buffers: shared hit=10658
+                                ->  Seq Scan on socio s  (cost=0.00..18546.75 rows=788875 width=40) (actual time=0.034..131.774 rows=788875 loops=1)
+                                      Buffers: shared hit=10658
+Planning:
+  Buffers: shared hit=357
+Planning Time: 7.462 ms
+Execution Time: 2423.989 ms
+
+
+=== C19 Estabelecimentos com uma atividade econômica de interesse
+Gather  (cost=1293.73..62620.61 rows=25919 width=73) (actual time=10.361..265.572 rows=23805 loops=1)
+  Workers Planned: 7
+  Workers Launched: 7
+  Buffers: shared hit=112844
+  ->  Nested Loop  (cost=293.73..59028.71 rows=3703 width=73) (actual time=3.194..109.934 rows=2976 loops=8)
+        Buffers: shared hit=112844
+        ->  Parallel Bitmap Heap Scan on estabelecimento_cnae_secundaria c  (cost=293.30..36381.31 rows=3703 width=14) (actual time=2.956..43.711 rows=2976 loops=8)
+              Recheck Cond: (codigo_cnae = 1411801)
+              Heap Blocks: exact=5873
+              Buffers: shared hit=17617
+              ->  Bitmap Index Scan on ix_cnae_secundaria_codigo_cnae  (cost=0.00..286.82 rows=25919 width=0) (actual time=4.543..4.543 rows=23805 loops=1)
+                    Index Cond: (codigo_cnae = 1411801)
+                    Buffers: shared hit=23
+        ->  Index Scan using pk_estabelecimento_empresarial on estabelecimento_empresarial e  (cost=0.43..6.12 rows=1 width=73) (actual time=0.020..0.020 rows=1 loops=23805)
+              Index Cond: (((cnpj_basico)::text = (c.cnpj_basico)::text) AND ((cnpj_ordem)::text = (c.cnpj_ordem)::text))
+              Buffers: shared hit=95227
+Planning:
+  Buffers: shared hit=503
+Planning Time: 16.222 ms
+Execution Time: 268.103 ms
+
+
+=== C20 Estabelecimentos por atividade econômica e natureza jurídica
+Gather  (cost=1293.73..60543.47 rows=5055 width=73) (actual time=12.367..276.596 rows=8419 loops=1)
+  Workers Planned: 7
+  Workers Launched: 7
+  Buffers: shared hit=112844
+  ->  Nested Loop  (cost=293.73..59037.97 rows=722 width=73) (actual time=3.233..114.650 rows=1052 loops=8)
+        Buffers: shared hit=112844
+        ->  Parallel Bitmap Heap Scan on estabelecimento_cnae_secundaria c  (cost=293.30..36381.31 rows=3703 width=14) (actual time=2.970..45.298 rows=2976 loops=8)
+              Recheck Cond: (codigo_cnae = 1411801)
+              Heap Blocks: exact=5619
+              Buffers: shared hit=17617
+              ->  Bitmap Index Scan on ix_cnae_secundaria_codigo_cnae  (cost=0.00..286.82 rows=25919 width=0) (actual time=6.062..6.063 rows=23805 loops=1)
+                    Index Cond: (codigo_cnae = 1411801)
+                    Buffers: shared hit=23
+        ->  Index Scan using pk_estabelecimento_empresarial on estabelecimento_empresarial e  (cost=0.43..6.12 rows=1 width=73) (actual time=0.022..0.022 rows=0 loops=23805)
+              Index Cond: (((cnpj_basico)::text = (c.cnpj_basico)::text) AND ((cnpj_ordem)::text = (c.cnpj_ordem)::text))
+              Filter: (natureza_juridica = 2062)
+              Rows Removed by Filter: 1
+              Buffers: shared hit=95227
+Planning:
+  Buffers: shared hit=516
+Planning Time: 12.213 ms
+Execution Time: 277.560 ms
+
+
+=== C21 Estabelecimentos por atividade econômica e município
+Gather  (cost=1293.73..60239.17 rows=2012 width=73) (actual time=11.196..248.476 rows=2289 loops=1)
+  Workers Planned: 7
+  Workers Launched: 7
+  Buffers: shared hit=112844
+  ->  Nested Loop  (cost=293.73..59037.97 rows=287 width=73) (actual time=3.586..98.691 rows=286 loops=8)
+        Buffers: shared hit=112844
+        ->  Parallel Bitmap Heap Scan on estabelecimento_cnae_secundaria c  (cost=293.30..36381.31 rows=3703 width=14) (actual time=2.520..32.326 rows=2976 loops=8)
+              Recheck Cond: (codigo_cnae = 1411801)
+              Heap Blocks: exact=5448
+              Buffers: shared hit=17617
+              ->  Bitmap Index Scan on ix_cnae_secundaria_codigo_cnae  (cost=0.00..286.82 rows=25919 width=0) (actual time=4.939..4.939 rows=23805 loops=1)
+                    Index Cond: (codigo_cnae = 1411801)
+                    Buffers: shared hit=23
+        ->  Index Scan using pk_estabelecimento_empresarial on estabelecimento_empresarial e  (cost=0.43..6.12 rows=1 width=73) (actual time=0.021..0.021 rows=0 loops=23805)
+              Index Cond: (((cnpj_basico)::text = (c.cnpj_basico)::text) AND ((cnpj_ordem)::text = (c.cnpj_ordem)::text))
+              Filter: (municipio = 7107)
+              Rows Removed by Filter: 1
+              Buffers: shared hit=95227
+Planning:
+  Buffers: shared hit=513
+Planning Time: 12.338 ms
+Execution Time: 248.843 ms
+
+
+=== C22 Estabelecimentos por natureza jurídica e município
+Bitmap Heap Scan on estabelecimento_empresarial e  (cost=11074.21..103789.01 rows=56218 width=73) (actual time=84.942..323.062 rows=82842 loops=1)
+  Recheck Cond: ((municipio = 7107) AND (natureza_juridica = 2062))
+  Heap Blocks: exact=48713
+  Buffers: shared hit=49574
+  ->  BitmapAnd  (cost=11074.21..11074.21 rows=56218 width=0) (actual time=73.445..73.446 rows=0 loops=1)
+        Buffers: shared hit=861
+        ->  Bitmap Index Scan on ix_estab_municipio  (cost=0.00..3158.30 rows=288249 width=0) (actual time=23.237..23.238 rows=286716 loops=1)
+              Index Cond: (municipio = 7107)
+              Buffers: shared hit=247
+        ->  Bitmap Index Scan on ix_estab_natureza_juridica  (cost=0.00..7887.56 rows=724150 width=0) (actual time=43.442..43.442 rows=725894 loops=1)
+              Index Cond: (natureza_juridica = 2062)
+              Buffers: shared hit=614
+Planning:
+  Buffers: shared hit=298
+Planning Time: 10.896 ms
+Execution Time: 327.776 ms
+
+
+=== C23 Estabelecimentos com sócio de um país de origem de interesse
+Nested Loop  (cost=249.58..443.83 rows=340 width=73) (actual time=2.074..6.813 rows=315 loops=1)
+  Buffers: shared hit=1677
+  ->  HashAggregate  (cost=249.15..249.79 rows=64 width=14) (actual time=2.018..2.101 rows=315 loops=1)
+        Group Key: (f.cnpj_basico)::text, (f.cnpj_ordem)::text
+        Batches: 1  Memory Usage: 77kB
+        Buffers: shared hit=417
+        ->  Nested Loop  (cost=0.85..248.83 rows=64 width=14) (actual time=0.099..1.753 rows=406 loops=1)
+              Buffers: shared hit=417
+              ->  Index Scan using ix_socio_pais on socio s  (cost=0.42..10.13 rows=51 width=4) (actual time=0.067..0.738 rows=108 loops=1)
+                    Index Cond: (pais = 386)
+                    Buffers: shared hit=89
+              ->  Index Only Scan using pk_faz_parte on faz_parte f  (cost=0.42..4.64 rows=4 width=18) (actual time=0.008..0.008 rows=4 loops=108)
+                    Index Cond: (socio_id = s.id)
+                    Heap Fetches: 0
+                    Buffers: shared hit=328
+  ->  Index Scan using pk_estabelecimento_empresarial on estabelecimento_empresarial e  (cost=0.43..3.03 rows=1 width=73) (actual time=0.014..0.014 rows=1 loops=315)
+        Index Cond: (((cnpj_basico)::text = (f.cnpj_basico)::text) AND ((cnpj_ordem)::text = (f.cnpj_ordem)::text))
+        Buffers: shared hit=1260
+Planning:
+  Buffers: shared hit=696
+Planning Time: 21.827 ms
+Execution Time: 6.966 ms
+
+
+=== C24 Estabelecimentos sem sócios
+Hash Right Anti Join  (cost=199703.88..226837.50 rows=3443620 width=73) (actual time=4140.617..5292.292 rows=3136393 loops=1)
+  Hash Cond: (((f.cnpj_basico)::text = (e.cnpj_basico)::text) AND ((f.cnpj_ordem)::text = (e.cnpj_ordem)::text))
+  Buffers: shared hit=113264
+  ->  Seq Scan on faz_parte f  (cost=0.00..16334.13 rows=995013 width=14) (actual time=0.059..74.389 rows=995013 loops=1)
+        Buffers: shared hit=6384
+  ->  Hash  (cost=144009.55..144009.55 rows=3712955 width=73) (actual time=3619.373..3619.376 rows=3712955 loops=1)
+        Buckets: 4194304  Batches: 1  Memory Usage: 389477kB
+        Buffers: shared hit=106880
+        ->  Seq Scan on estabelecimento_empresarial e  (cost=0.00..144009.55 rows=3712955 width=73) (actual time=0.058..1718.644 rows=3712955 loops=1)
+              Buffers: shared hit=106880
+Planning:
+  Buffers: shared hit=506
+Planning Time: 17.455 ms
+Execution Time: 5521.292 ms
+
+
+=== C25 Estabelecimentos ligados a um sócio de nome dado
+Nested Loop  (cost=25.97..34.67 rows=5 width=73) (actual time=0.647..4.448 rows=510 loops=1)
+  Buffers: shared hit=2063
+  ->  HashAggregate  (cost=25.54..25.57 rows=3 width=14) (actual time=0.608..0.716 rows=510 loops=1)
+        Group Key: (f.cnpj_basico)::text, (f.cnpj_ordem)::text
+        Batches: 1  Memory Usage: 129kB
+        Buffers: shared hit=23
+        ->  Nested Loop  (cost=0.85..25.53 rows=3 width=14) (actual time=0.098..0.325 rows=510 loops=1)
+              Buffers: shared hit=23
+              ->  Index Scan using ix_socio_nome_socio on socio s  (cost=0.42..12.46 rows=2 width=4) (actual time=0.049..0.080 rows=4 loops=1)
+                    Index Cond: (nome_socio = 'AZZAS 2154 S.A'::text)
+                    Buffers: shared hit=7
+              ->  Index Only Scan using pk_faz_parte on faz_parte f  (cost=0.42..6.50 rows=4 width=18) (actual time=0.023..0.044 rows=128 loops=4)
+                    Index Cond: (socio_id = s.id)
+                    Heap Fetches: 0
+                    Buffers: shared hit=16
+  ->  Index Scan using pk_estabelecimento_empresarial on estabelecimento_empresarial e  (cost=0.43..3.03 rows=1 width=73) (actual time=0.007..0.007 rows=1 loops=510)
+        Index Cond: (((cnpj_basico)::text = (f.cnpj_basico)::text) AND ((cnpj_ordem)::text = (f.cnpj_ordem)::text))
+        Buffers: shared hit=2040
+Planning:
+  Buffers: shared hit=690
+Planning Time: 18.062 ms
+Execution Time: 4.620 ms
