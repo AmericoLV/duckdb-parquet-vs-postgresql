@@ -2,6 +2,7 @@
 
 **Benchmark de desempenho como camada de dados para visualização em ambientes de data lake e BI**
 
+[![Testes](https://github.com/AmericoLV/duckdb-parquet-vs-postgresql/actions/workflows/testes.yml/badge.svg)](https://github.com/AmericoLV/duckdb-parquet-vs-postgresql/actions/workflows/testes.yml)
 [![Python 3.13](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![PostgreSQL 17](https://img.shields.io/badge/PostgreSQL-17.11-336791?logo=postgresql&logoColor=white)](https://www.postgresql.org/)
 [![DuckDB 1.5.6](https://img.shields.io/badge/DuckDB-1.5.6-FFF000?logo=duckdb&logoColor=black)](https://duckdb.org/)
@@ -111,6 +112,8 @@ documentacao/
   tcc/           documento das consultas do benchmark e as figuras do TCC
   cnpj-dicionario de dados.pdf   leiaute dos dados abertos do CNPJ, publicado pela Receita Federal
 dados/csv/       contagens.json e relatorio_recorte.txt, o recibo e o relatório do recorte
+.github/
+  workflows/     testes.yml, que roda os testes automáticos no GitHub Actions a cada envio
 ```
 
 Os CSVs e os arquivos Parquet (1,5 GB), o zip da Receita (7,16 GB) e os programas externos não fazem parte do
@@ -164,6 +167,16 @@ cd scripts
 
 Só a etapa 1 lê o zip da Receita. As etapas 2 e 3 leem os CSVs de `dados/csv` e recusam os CSVs de um recorte que
 não terminou. Depois de refazer a etapa 2, refaça a etapa 5, porque apagar as tabelas apaga também os índices.
+
+### Testes automáticos
+
+Os testes usam uma base em miniatura, criada numa pasta temporária, e não precisam dos dados da Receita. Os 5
+testes do PostgreSQL criam e apagam o banco `tcc_cnpj_teste` e só rodam quando pedidos, com
+`$env:TCC_TESTE_POSTGRESQL = "1"` e a senha do postgres em `$env:PGPASSWORD`.
+
+A cada envio ao GitHub, o [GitHub Actions](https://github.com/AmericoLV/duckdb-parquet-vs-postgresql/actions/workflows/testes.yml)
+roda todos os testes, inclusive os do PostgreSQL, num Windows com o PostgreSQL 17 e o DuckDB 1.5.6, e falha se
+algum teste for pulado. O DuckDB vem da página da versão e é conferido pelo SHA-256 do arquivo.
 
 ### Sessão de medição
 
