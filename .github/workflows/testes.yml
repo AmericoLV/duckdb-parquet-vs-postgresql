@@ -1,0 +1,74 @@
+# Roda os testes automáticos a cada envio ao GitHub, num Windows com o PostgreSQL 17
+# e o DuckDB 1.5.6. Roda também os 5 testes que criam um banco PostgreSQL de verdade
+# com a base em miniatura (TCC_TESTE_POSTGRESQL=1). Os testes não usam os dados da
+# Receita nem os bancos das medições, e o resultado falha se algum teste for pulado.
+name: Testes
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  testes:
+    name: Windows, PostgreSQL 17 e DuckDB 1.5.6
+    runs-on: windows-2025
+    timeout-minutes: 20
+    env:
+      DUCKDB_VERSAO: v1.5.6
+      # SHA-256 do duckdb_cli-windows-amd64.zip publicado na página da versão
+      DUCKDB_SHA256: 798eae475d07c645ff3b914f7b0e676d06502b5412dd7552638fafed81f9e916
+      PYTHONIOENCODING: utf-8
+    steps:
+      - name: Baixar o repositório
+        uses: actions/checkout@v7
+
+      - name: Instalar o Python 3.13
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Baixar o DuckDB 1.5.6 para a pasta ferramentas
+        shell: pwsh
+        run: |
+          $zip = Join-Path $env:RUNNER_TEMP "duckdb_cli-windows-amd64.zip"
+          Invoke-WebRequest "https://github.com/duckdb/duckdb/releases/download/$env:DUCKDB_VERSAO/duckdb_cli-windows-amd64.zip" -OutFile $zip
+          $hash = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLower()
+          if ($hash -ne $env:DUCKDB_SHA256) { throw "O zip do DuckDB não confere (SHA-256 $hash)." }
+          Expand-Archive $zip -DestinationPath ferramentas -Force
+          ferramentas\duckdb.exe --version
+
+      - name: Ligar o PostgreSQL 17 da máquina do GitHub
+        shell: pwsh
+        run: |
+          Set-Service -Name postgresql-x64-17 -StartupType Manual
+          Start-Service -Name postgresql-x64-17
+          & "$env:PGBIN\pg_isready.exe" -h localhost -p 5432 -t 60
+          if ($LASTEXITCODE -ne 0) { throw "O PostgreSQL não respondeu." }
+          & "$env:PGBIN\psql.exe" --version
+
+      - name: Rodar os testes
+        working-directory: scripts
+        shell: bash
+        env:
+          TCC_TESTE_POSTGRESQL: "1"
+          # Senha padrão do usuário postgres no PostgreSQL que vem na máquina do GitHub Actions
+          PGPASSWORD: root
+        run: |
+          set +e
+          python -B -m unittest discover -s testes -v 2>&1 | tee "$RUNNER_TEMP/testes.txt"
+          codigo=${PIPESTATUS[0]}
+          set -e
+          {
+            echo "### Testes automáticos"
+            grep -E "^(Ran |OK|FAILED)" "$RUNNER_TEMP/testes.txt"
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$codigo" -ne 0 ]; then exit "$codigo"; fi
+          if grep -q "skipped" "$RUNNER_TEMP/testes.txt"; then
+            echo "::error::Algum teste foi pulado. Confira os passos do DuckDB e do PostgreSQL."
+            exit 1
+          fi
